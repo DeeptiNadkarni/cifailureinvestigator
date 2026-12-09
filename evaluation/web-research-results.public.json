@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "experiment": "separate live optional-web demonstrations",
+  "date": "2026-12-09",
+  "selection": "Three purposively selected public failures; explicit research follow-ups; xUnit and Commons IO reused original no-web cases. Not held out or a matched web/no-web comparison.",
+  "why_search": "Interpret observed errors using external contracts, compatibility guidance or upstream behavior; never replace run-specific evidence or prove an unobserved cause/fix.",
+  "conditions": [
+    "A concrete remaining public error/version/compatibility/upstream question; sufficient local evidence means skip.",
+    "Configured provider plus remaining time, tool and token budget.",
+    "Safe short query; unsafe or invalid queries are rejected before contacting the provider.",
+    "At most one validated Basic provider request per action; extracted passages, not snippets alone.",
+    "Every finding needs run-specific evidence; applicable web guidance must be cited alongside it."
+  ],
+  "counts": {
+    "agent_actions": 3,
+    "http_200": 3,
+    "diagnosed": 1,
+    "partial": 2,
+    "completed_web_searches": 1,
+    "retrieved_web_sources": 3,
+    "trials_blocked_by_query_validation": 2,
+    "action_retries": 0
+  },
+  "historical_evaluation_model_requests": 278,
+  "hosted_model_requests": null,
+  "hosted_token_usage": null,
+  "hosted_model_cost": null,
+  "new_human_scores": null,
+  "new_llm_judge_scores": null,
+  "earlier_separate_attempt": {
+    "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47959508309",
+    "started_at": "2026-12-09T05:06:24.4170129+00:00",
+    "http_status": 502,
+    "error_code": "ungrounded_model",
+    "message": "A diagnosis relied on general knowledge without run evidence.",
+    "web_execution": "unconfirmed; no tool trace in error response",
+    "included_in_three_trial_counts": false
+  },
+  "post_trial_check": {
+    "allowance_refresh": "Timed out after 30 seconds; no additional agent action was attempted.",
+    "last_successful_allowance": {
+      "used": 4,
+      "remaining": 56
+    },
+    "saved_trial_responses_affected": false
+  },
+  "limitations": [
+    "Assistant source/citation checks, not independent human adjudication.",
+    "Explicitly requested research demonstrates capability, not autonomous trigger frequency or accuracy gain.",
+    "Query strings were not returned; the offending characters/content in blocked trials are unknown.",
+    "Source count is not usefulness; only the official Microsoft source was cited in a web-backed finding.",
+    "Request timings are single observations excluding cooldown, not a latency comparison.",
+    "Admissions are not model-request/token counts and do not change the historical 278-request evaluation.",
+    "Raw logs, full web passages, tool arguments, internal request IDs and credentials are not exported."
+  ],
+  "cases": [
+    {
+      "id": "xunit",
+      "run": {
+        "owner": "xunit",
+        "repo": "xunit",
+        "id": "40607936414",
+        "sha": "56cf3451c91328c635508d906ffcd856ce95fa46",
+        "name": "xUnit.net CI Build (signed)",
+        "url": "https://github.com/xunit/xunit/actions/runs/40607936414"
+      },
+      "action": "follow_up",
+      "question": "Use exactly one web search to find official NuGet guidance for NU1004 in locked restore. Relate the guidance to package-version mismatches actually shown by this run's logs. Every finding must cite run-specific evidence; findings applying web guidance must also cite the retrieved web evidence. Keep unproved causes in unknowns and do not claim a verified fix. If web search fails, state that explicitly.",
+      "started_at": "2026-12-09T05:40:09.487358+00:00",
+      "http_status": 200,
+      "elapsed_seconds_excluding_cooldown": 18.531,
+      "status": "diagnosed",
+      "research": {
+        "status": "searched",
+        "reason": "Primary log shows NU1004 locked-restore package version change errors for Microsoft.NET.ILLink.Tasks and Microsoft.DotNet.ILCompiler; need official NuGet guidance to interpret whether this is a lock-file mismatch and what conditions trigger NU1004."
+      },
+      "retrieved_web_sources": 3,
+      "findings_citing_web": 1,
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The sampled build failed during NuGet restore in locked mode, and the logs show concrete NU1004 package-version mismatches: Microsoft.NET.ILLink.Tasks changed from [9.0.21, ) to [9.0.22, ) and Microsoft.DotNet.ILCompiler changed from [10.0.13, ) to [10.0.14, ), which NuGet says makes the lock file inconsistent with project dependencies [E1]. Official NuGet guidance confirms NU1004 is raised when locked restore detects dependency changes and recommends either regenerating the lock file without locked mode or reverting the dependency change; the official example specifically describes package-version changes causing this error [E4].",
+        "findings": [
+          {
+            "title": "Locked restore failed because the lock file no longer matched project package versions",
+            "explanation": "The restore phase failed with NU1004 in locked mode. The log shows multiple package-reference version changes compared with the lock file: Microsoft.NET.ILLink.Tasks moved from [9.0.21, ) to [9.0.22, ) and Microsoft.DotNet.ILCompiler moved from [10.0.13, ) to [10.0.14, ). NuGet's official NU1004 guidance says locked restore fails when dependencies have changed and the lock file is inconsistent, and that package-version changes are a valid trigger for this error [E1][E4].",
+            "evidence_ids": [
+              "E1",
+              "E4"
+            ],
+            "recommendation": "Inspect the affected project dependencies and packages.lock.json entries, then either update the lock file in a non-locked restore or revert the dependency/version changes so locked restore can succeed."
+          },
+          {
+            "title": "The failure is scoped to restore, not compilation or tests",
+            "explanation": "The sampled log shows the failure occurring during the NuGet restore step (`dotnet msbuild -target:Restore`) before later build/test phases, and the restore failures are emitted immediately for the AOT projects listed in the log [E1]. This means the observed job did not reach a deeper build or test failure in the sampled evidence.",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Focus triage on restore inputs and lock-file state rather than compiler/test logic for this job."
+          }
+        ],
+        "unknowns": [
+          "Which repository files or dependency declarations introduced the version bumps is not shown in the sampled log excerpts.",
+          "Whether the lock file itself is stale, or the project files were updated intentionally without committing a corresponding lock-file update, is not established by the available evidence.",
+          "The web search did not add a run-specific root-cause beyond matching the error pattern; it supports interpretation only, not verification of the exact source of the mismatch."
+        ]
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Build",
+          "url": "https://github.com/xunit/xunit/actions/runs/40607936414/job/122552009588",
+          "retrieved_at": null,
+          "retrieval_method": null
+        },
+        {
+          "id": "E2",
+          "kind": "web",
+          "title": "External guidance: Using NuGet with packages.lock.json | Damir's Corner",
+          "url": "https://www.damirscorner.com/blog/posts/20220708-UsingNuGetWithPackagesLockJson.html",
+          "retrieved_at": "2026-12-09T05:40:24.248339+00:00",
+          "retrieval_method": "Tavily provider-extracted source text; line numbers refer to the extracted text, not the original page."
+        },
+        {
+          "id": "E3",
+          "kind": "web",
+          "title": "External guidance: \"dotnet restore --locked-mode\" does not respect global.json \u00b7 Issue #13344 \u00b7 NuGet/Home \u00b7 GitHub",
+          "url": "https://github.com/NuGet/Home/issues/13344",
+          "retrieved_at": "2026-12-09T05:40:24.250081+00:00",
+          "retrieval_method": "Tavily provider-extracted source text; line numbers refer to the extracted text, not the original page."
+        },
+        {
+          "id": "E4",
+          "kind": "web",
+          "title": "External guidance: NuGet Error NU1004 | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1004",
+          "retrieved_at": "2026-12-09T05:40:24.250780+00:00",
+          "retrieval_method": "Tavily provider-extracted source text; line numbers refer to the extracted text, not the original page."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read job 122552009588"
+        },
+        {
+          "tool": "assess_research",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "model_budget",
+          "status": "limited",
+          "detail": "The remaining model budget is reserved for a final answer from retrieved evidence; no more tools will run."
+        }
+      ],
+      "agent_actions": 1,
+      "action_retries": 0,
+      "source_response_sha256": "955f615a4c778056a0847ba3544bb5410fdff21657e3ea62497639062414d481"
+    },
+    {
+      "id": "mkdocs",
+      "run": {
+        "owner": "squidfunk",
+        "repo": "mkdocs-material",
+        "id": "42374562054",
+        "sha": "004d29eae0aed02140c73278e3aace8baf463f6c",
+        "name": "documentation",
+        "url": "https://github.com/squidfunk/mkdocs-material/actions/runs/42374562054"
+      },
+      "action": "follow_up",
+      "question": "Use one web search to find upstream actions/deploy-pages documentation or an issue about 'Multiple artifacts named github-pages were unexpectedly found'. Compare its conditions with the deployment error actually shown in this run. Every finding must cite run-specific evidence; findings applying external guidance must also cite retrieved web evidence. Do not assume a rerun caused this run's duplicate artifacts without evidence. Do not draft a fix.",
+      "started_at": "2026-12-09T05:42:33.446771+00:00",
+      "http_status": 200,
+      "elapsed_seconds_excluding_cooldown": 12.313,
+      "status": "partial",
+      "research": {
+        "status": "unavailable",
+        "reason": "Use a short public error signature and package/version keywords, not URLs, code, credentials or full logs."
+      },
+      "retrieved_web_sources": 0,
+      "findings_citing_web": 0,
+      "diagnosis": {
+        "status": "partial",
+        "summary": "The primary documentation build failed in `actions/deploy-pages@v5` because the workflow run contained two artifacts named `github-pages`; the action explicitly reported `Found 2 artifact(s)` and then errored with `Multiple artifacts named \"github-pages\" were unexpectedly found` [E1]. I could not complete the requested upstream web comparison because the available research tool was unavailable for this exact query format, so the run-specific cause is observed but not externally contextualized.",
+        "findings": [
+          {
+            "title": "Pages deployment failed due to duplicate `github-pages` artifacts in the same run",
+            "explanation": "In the sampled job, `actions/deploy-pages@v5` fetched artifact metadata for `github-pages`, found 2 artifacts, and aborted with `Multiple artifacts named \"github-pages\" were unexpectedly found for this workflow run. Artifact count is 2.` This is a directly observed deployment failure in the primary job [E1].",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Inspect the workflow steps that upload Pages artifacts and ensure only one `github-pages` artifact is created per run."
+          }
+        ],
+        "unknowns": [
+          "What produced the second `github-pages` artifact in this workflow run is not shown in the sampled log.",
+          "Whether the duplicate came from a rerun, an earlier job, or another step in the same workflow run is not established by the evidence.",
+          "No upstream documentation or issue was retrieved to compare expected conditions for this error, so compatibility or workflow-configuration guidance remains unverified."
+        ]
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Build documentation",
+          "url": "https://github.com/squidfunk/mkdocs-material/actions/runs/42374562054/job/128410018978",
+          "retrieved_at": null,
+          "retrieval_method": null
+        }
+      ],
+      "steps": [
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read job 128410018978"
+        },
+        {
+          "tool": "assess_research",
+          "status": "limited",
+          "detail": "Use a short public error signature and package/version keywords, not URLs, code, credentials or full logs."
+        },
+        {
+          "tool": "assess_research",
+          "status": "limited",
+          "detail": "Use a short public error signature and package/version keywords, not URLs, code, credentials or full logs."
+        },
+        {
+          "tool": "assess_research",
+          "status": "limited",
+          "detail": "Use a short public error signature and package/version keywords, not URLs, code, credentials or full logs."
+        }
+      ],
+      "agent_actions": 1,
+      "action_retries": 0,
+      "source_response_sha256": "b8d41d8bc71b0433707550f8b3f2e3aade4e63ef71c3ea1439245cdb590088cd"
+    },
+    {
+      "id": "commons-io",
+      "run": {
+        "owner": "apache",
+        "repo": "commons-io",
+        "id": "43955423043",
+        "sha": "7c46d69b6e6c5c73ae24af6eb283929aab5b8514",
+        "name": "Java CI",
+        "url": "https://github.com/apache/commons-io/actions/runs/43955423043"
+      },
+      "action": "follow_up",
+      "question": "Use one web search for official guidance on Maven Central HTTP 429 Too Many Requests during dependency downloads. Relate it to the Byte Buddy transfer error actually shown by this run. Each finding must cite run-specific evidence; findings applying web guidance must also cite retrieved web evidence. Explain what caching or retry behavior should be checked, not a proven fix. Do not infer this project's traffic volume from a 429 response.",
+      "started_at": "2026-12-09T05:43:37.189817+00:00",
+      "http_status": 200,
+      "elapsed_seconds_excluding_cooldown": 12.547,
+      "status": "partial",
+      "research": {
+        "status": "unavailable",
+        "reason": "Use a short public error signature and package/version keywords, not URLs, code, credentials or full logs."
+      },
+      "retrieved_web_sources": 0,
+      "findings_citing_web": 0,
+      "diagnosis": {
+        "status": "partial",
+        "summary": "The sampled Windows Maven build failed during dependency collection, not compilation: Maven 3.9.16 on Java 25.0.5 could not read the artifact descriptors for Byte Buddy 1.18.17 because Maven Central returned HTTP 429 Too Many Requests while fetching both `byte-buddy` and `byte-buddy-agent` POMs [E1]. That is a run-specific download/metadata retrieval failure, and official Maven guidance would be relevant for checking retry and local-cache behavior, but no web evidence was retrieved in this snapshot [E1].",
+        "findings": [
+          {
+            "title": "Dependency resolution failed because Maven Central returned HTTP 429 for Byte Buddy artifacts",
+            "explanation": "Observed failure: the job reached Maven dependency collection and then stopped with `Could not transfer artifact ... from/to central ... status code: 429, reason phrase: Too Many Requests (429)` for both `net.bytebuddy:byte-buddy:pom:1.18.17` and `net.bytebuddy:byte-buddy-agent:pom:1.18.17` [E1]. This is a repository download/metadata retrieval failure, not a test or compilation error. Because the error names `central` and the Byte Buddy coordinates, the practical check is whether Maven retry behavior, local cache state, or an upstream mirror/proxy was involved; however, the log alone does not prove which one caused the 429.",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Inspect Maven's local repository/cache behavior and any mirrors or proxies used by this Windows job, then retry the dependency download path to see whether the 429 persists."
+          }
+        ],
+        "unknowns": [
+          "Whether the 429 was transient, rate-limiting from Maven Central, or caused by a local proxy/cache layer is not established by the log.",
+          "Whether rerunning the same job would succeed without changes is unknown.",
+          "Whether repository configuration (for example mirror or local repository settings) affects this specific workflow is not shown in the sampled log.",
+          "No official guidance was retrieved, so any recommended retry/cache interpretation remains unverified for this run."
+        ]
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: build (windows-latest, 25, false)",
+          "url": "https://github.com/apache/commons-io/actions/runs/43955423043/job/133608599254",
+          "retrieved_at": null,
+          "retrieval_method": null
+        },
+        {
+          "id": "E2",
+          "kind": "log",
+          "title": "Job: build (windows-latest, 25, false)",
+          "url": "https://github.com/apache/commons-io/actions/runs/43955423043/job/133608599254",
+          "retrieved_at": null,
+          "retrieval_method": null
+        },
+        {
+          "id": "E3",
+          "kind": "log",
+          "title": "Job: build (windows-latest, 25, false)",
+          "url": "https://github.com/apache/commons-io/actions/runs/43955423043/job/133608599254",
+          "retrieved_at": null,
+          "retrieval_method": null
+        }
+      ],
+      "steps": [
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read job 133608599254"
+        },
+        {
+          "tool": "assess_research",
+          "status": "limited",
+          "detail": "Use a short public error signature and package/version keywords, not URLs, code, credentials or full logs."
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "agent_actions": 1,
+      "action_retries": 0,
+      "source_response_sha256": "d441f406a504d3fab44cb81787c2190e3e1e15ab26016ec7aa6d381baf38bead"
+    }
+  ]
+}

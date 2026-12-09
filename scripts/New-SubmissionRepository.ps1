@@ -26,7 +26,8 @@ foreach ($relative in @(
     'evaluation\expanded-cases.json', 'evaluation\quality-recheck-cases.json', 'evaluation\results.public.json',
     'evaluation\regression-results.public.json', 'evaluation\expanded-results.public.json',
     'evaluation\quality-recheck-results.public.json', 'evaluation\quality-retention-results.public.json',
-    'evaluation\adaptive-cases.json', 'evaluation\adaptive-results.public.json'
+    'evaluation\adaptive-cases.json', 'evaluation\adaptive-results.public.json',
+    'evaluation\web-research-results.public.json'
 )) {
     $files.Add($relative)
 }

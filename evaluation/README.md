@@ -4,6 +4,71 @@ The evaluation directory now follows the reference project's layout. Historical
 JSON artifact bytes and hashes are unchanged; embedded `evals/` paths describe
 the original capture locations. Use `evaluation/` for current commands.
 
+## Live optional web research checks: 9 December 2026
+
+These are three purposively selected, explicitly prompted hosted `follow_up`
+actions, not a blinded or held-out accuracy evaluation. xUnit and Commons IO
+were already present in the original no-web dataset. The questions asked the
+agent to look up external guidance and cite run evidence in every finding;
+they did not change tool permissions, validation or shared limits.
+The [minimized trial export](web-research-results.public.json) records the
+questions, returned tool steps, source provenance and cited findings.
+
+| Live run | API / answer status | Web research | Request seconds, excluding cooldown |
+| --- | --- | --- | ---: |
+| [xUnit NU1004](https://github.com/xunit/xunit/actions/runs/40607936414) | HTTP 200 / diagnosed | Searched; three extracted sources; one finding cited log E1 + official web E4 | 18.531 |
+| [MkDocs Pages](https://github.com/squidfunk/mkdocs-material/actions/runs/42374562054) | HTTP 200 / partial | Query-safety validation blocked retrieval; zero web passages | 12.313 |
+| [Commons IO Maven](https://github.com/apache/commons-io/actions/runs/43955423043) | HTTP 200 / partial | Query-safety validation blocked retrieval; zero web passages | 12.547 |
+
+**Why research was useful:** xUnit's log established locked-mode restore failing
+with NU1004 and changed ILLink/ILCompiler versions. Retrieved
+[Microsoft Learn guidance](https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1004)
+supported the meaning of the mismatch and documented options to regenerate the
+lockfile or revert changed dependencies. The finding cited both sources.
+This did not identify which change introduced the mismatch, prove a deeper
+cause or verify a fix. Three sources were retrieved, but only the official
+source was cited in a finding; retrieval count is not evidence usefulness.
+
+**Why the other two did not search:** the model's proposed queries failed the
+existing query-safety validator before a provider request. MkDocs recorded
+three rejected research tool proposals; Commons IO recorded one. These are
+not three/one provider searches. Exact queries are not returned, so the
+offending character/content cannot be identified and no provider outage is
+established. Both answers explicitly retained the missing external-context gap
+and used logs rather than inventing web citations. Safer query generation and
+privacy-preserving failure traces remain work to validate, not completed fixes.
+
+**When search is appropriate:** a remaining public error/version, compatibility
+or upstream-behavior question, configured research, a safe short query and
+remaining time/tool/token budget. Local context can be collected first;
+sufficient run evidence means skip. Explicit follow-ups may request research
+but cannot override guards. A single validated Basic provider request admits
+up to three extracted passages; cached reads make no new provider requests.
+Every finding must still cite run-specific evidence. A valid citation ID does
+not establish semantic correctness.
+
+**Without web:** the agent still performs run-specific RAG over failure-focused
+logs, fixed-SHA files and bounded targeted reads, with citations and explicit
+unknowns or abstention. The original no-web human category agreement was 87.5%
+for both approaches and agent usefulness was 4/5, but agent safe abstention was
+only 20%. The newer adaptive no-web comparison is reported separately below.
+Web research is not required for a useful observed-failure diagnosis, nor do
+these demonstrations establish an improvement over the simpler baseline.
+
+**Scope and accounting:** three new admitted actions, one per run, no action
+retries or guard changes. An earlier separate
+[Vitest attempt](https://github.com/vitest-dev/vitest/actions/runs/47959508309)
+returned HTTP 502 (`ungrounded_model`); its error response omitted tool traces,
+so web execution remains unconfirmed. Including it, four hosted actions were
+used that day; 56 remained after the three trials. A later optional allowance
+refresh timed out after 30 seconds; it did not affect the saved trial responses.
+Hosted model request/token/cost counts were not exposed, so admissions cannot
+be added to the **278 measured evaluation model requests**. No new human/LLM
+judge scores, latency advantage, general success rate or automatic deployment
+is claimed. Historical manifests, result JSONs and human-review hashes remain
+unchanged. Earlier provider smoke and pytest/Click no-search checks remain
+historical connectivity checks, not these three demonstrations.
+
 ## Local quality improvements and separate rechecks: 8 December 2026
 
 ### Latest: prospective adaptive evidence-first comparison
@@ -64,7 +129,7 @@ different-case scores below remain unchanged and cannot quantify a causal
 before/after improvement. The simpler baseline remains a credible default;
 these results support testing selective escalation, not automatic promotion.
 
-**Accounting:** 32 actual requests / 30 admissions, **278 cumulative** out of
+**Accounting:** 32 actual requests / 30 admissions, **278 cumulative evaluation requests** out of
 the approved 306 maximum; 28 authorized requests were not used. All 32 returned
 usage: **93,764 input / 9,395 output tokens**, cached-input-adjusted retail model
 estimate **USD 0.092037**, excluding hosting/taxes and not an invoice.

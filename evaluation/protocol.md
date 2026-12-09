@@ -386,3 +386,24 @@ caps. Skip all 17 saved outcomes; finish the remaining three generations and
 ten paired judgments. No poor answer is retried and no storage counter changes.
 Resume metadata now states its actual preservation policy rather than
 incorrectly describing every resumption as a JSON judge-prompt repair.
+
+## Post-execution record: separate live web demonstrations, 9 December 2026
+
+This section records later operational checks; it does not amend the declared
+no-web comparisons or turn selected demonstrations into held-out evaluation.
+The participant authorized one hosted follow-up each for xUnit NU1004,
+MkDocs duplicate Pages artifacts and Commons IO Maven Central HTTP 429.
+Each question explicitly requested external research and required run citations
+alongside applicable web guidance. The existing model/tool budgets, query
+privacy checks, grounding validation, allowance and cooldown were retained.
+
+All three returned HTTP 200: one diagnosed xUnit answer retrieved three sources
+and cited its log plus Microsoft Learn; the two partial answers had queries
+rejected before provider retrieval. No action was retried. Exact rejected
+queries were not returned; their offending content and provider outages cannot
+be inferred. An earlier Vitest grounding rejection remains a separate failed
+attempt with unconfirmed web use. There are no new blinded judges or human
+scores, no matched web/no-web comparison and no demonstrated accuracy gain.
+Hosted admissions are not provider model-request counts; the historical 278
+measured evaluation requests remain unchanged. See the [live report](README.md#live-optional-web-research-checks-9-december-2026)
+and [minimized export](web-research-results.public.json).

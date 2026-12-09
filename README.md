@@ -192,9 +192,46 @@ Results include a collapsed **Scope & limits** section with plain-language guida
 
 ### Optional live web research
 
+**Why use it?** Run logs establish what failed; external documentation can explain
+an error's contract, version compatibility or an upstream limitation, and suggest
+checks the repository alone cannot justify. In the live xUnit example, the log
+established NU1004 package-version mismatches; Microsoft Learn supported the
+interpretation of locked restore and its documented recovery options. Web search
+did not establish which change introduced the mismatch or verify a fix.
+
+**When is it triggered?** Search is selective, not a mandatory investigation step:
+
+1. The agent identifies a specific remaining public error, dependency/version,
+   compatibility or upstream-behavior question. An unknown deeper cause alone
+   is not a reason to search; sufficient run evidence means answer directly.
+2. Research must be configured, and tool, time and token budgets must remain.
+   The adaptive candidate initially assesses evidence without tools; unresolved
+   readable-log cases can escalate. Explicit follow-ups retain tools and can
+   request an external comparison, but cannot bypass guards or guarantee search.
+3. `assess_research` records search, skip or a need for more local context;
+   `search_web` can also execute a targeted search. Only a short safe public
+   query is allowed; prompts prohibit full logs/code. The validator rejects
+   URLs, email addresses, recognized secret-like text, invalid lengths and
+   unsupported characters before contacting the provider. These checks are
+   defense-in-depth, not a guarantee against every sensitive string.
+4. A search must return extracted source passages. Each finding still needs
+   run-specific evidence; applicable web guidance is cited alongside it, never
+   substituted for proof of this run's cause. Unproven causes stay in unknowns.
+
+**Why is the agent useful without it?** This is run-specific RAG, not just model
+memory: it retrieves failure-focused logs, pinned source/configuration and
+targeted cached context, identifies the failing phase and exact error, and
+returns citations and explicit gaps. Missing logs can yield supported partial
+facts or abstention, not invented execution. In the original no-web 24-case
+human review, both arms reached 87.5% category agreement; the agent's usefulness
+was 4/5. However, its 20% safe abstention missed the 90% target. Those results
+support useful triage, not a guaranteed deeper cause or an advantage over the
+simpler baseline. Web research is an optional supplement, not the basis for
+the benchmark's measured results.
+
 Create a dedicated [Tavily free-tier account](https://app.tavily.com) and leave pay-as-you-go and automatic paid upgrades disabled. Configure `TAVILY_API_KEY` server-side; never paste it into chat, commit it, send it to the browser or include it in model context. Locally, save it in the ignored `.env`. For Azure, create a `tavily-api-key` secret yourself in the dedicated Key Vault, then set `tavilyApiKeySecretUri` in deployment parameters to the versioned secret URI (not its value). The existing managed identity resolves that reference.
 
-At most one basic search is attempted per admitted investigation, including failed attempts; no retries, advanced search, paid Extract, Crawl, Research or automatic parameter upgrades are used. Basic Search's `include_raw_content: text` returns cleaned source content in the same search request. Up to three returned sources are admitted; missing extracted text is an explicit unavailable-evidence condition, not a fallback to snippets. The provider can use cached content; no guarantee is made that a page was fetched live. Additional source sections are read from in-memory cached extracted text, with no new network requests.
+At most one validated Basic provider request is attempted per admitted investigation, including provider failures; there are no automatic HTTP retries, advanced search, paid Extract, Crawl, Research or automatic parameter upgrades. Invalid query proposals are rejected before the provider request and can consume multiple tool calls without performing a search. Basic Search's `include_raw_content: text` returns cleaned source content in the same search request. Up to three returned sources are admitted; missing extracted text is an explicit unavailable-evidence condition, not a fallback to snippets. The provider can use cached content; no guarantee is made that a page was fetched live. Additional source sections are read from in-memory cached extracted text, with no new network requests.
 
 The model may conclude immediately when the supplied evidence answers the task; an assessment-only model round is no longer mandatory. When considering research it records a search/skip/local-context decision. If local context is requested and research is configured, the penultimate round requires reassessment. Two consecutive read rounds that add no evidence disable further tools and reserve a final answer explaining the gaps. Four rounds, six tools and all token reservations remain unchanged. Over-requested tools are stopped explicitly. Invalid final answers and invented citations remain errors, not success-shaped fallbacks.
 
@@ -202,7 +239,29 @@ The model may conclude immediately when the supplied evidence answers the task; 
 
 If no key is configured, research remains unavailable and results explicitly say that only run logs and repository files were reviewed. `/readyz` reports research configuration without checking quota or making a billed search. Mocked tests do not establish live search availability; verify one provider-backed investigation after secure key setup.
 
-The deployed integration was verified with one container-side provider smoke query, which returned three extracted sources. Two live regression investigations (pytest and Click) completed with explicit insufficient-evidence answers and did not request web search. These historical checks verify provider connectivity and optional-search behavior at the time, not current availability, an improvement in diagnosis accuracy or a live model-generated finding citing web evidence. Backend tests cover retrieved web IDs, cached follow-up sections and rejection of web-only diagnoses; browser checks cover source links and provenance display. A labeled comparison dataset is still needed to evaluate research quality.
+**Live checks, 9 December 2026:** three deliberately selected follow-ups explicitly
+requested research; these are demonstrations, not a held-out evaluation.
+
+| Run | Returned answer | Actual web use |
+| --- | --- | --- |
+| [xUnit NU1004](https://github.com/xunit/xunit/actions/runs/40607936414) | Diagnosed the logged locked-restore mismatch | Search completed; three passages retrieved; one finding cited the log and [Microsoft Learn](https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1004) together |
+| [MkDocs Pages deployment](https://github.com/squidfunk/mkdocs-material/actions/runs/42374562054) | Partial; two `github-pages` artifacts observed | Generated queries were blocked by query-safety validation; no web passages |
+| [Commons IO Maven](https://github.com/apache/commons-io/actions/runs/43955423043) | Partial; Byte Buddy descriptor downloads returned HTTP 429 | Generated query was blocked by query-safety validation; no web passages |
+
+All three returned HTTP 200; one confirmed web demonstration is not evidence of
+an accuracy improvement. No action was retried and guards were not relaxed.
+Exact rejected queries are absent from returned traces, so their offending
+characters/content are unknown. An earlier separate Vitest attempt returned
+HTTP 502 for grounding validation; its web execution remains unconfirmed.
+See the [trial evidence](evaluation/web-research-results.public.json) and
+[interpretation and limitations](evaluation/README.md#live-optional-web-research-checks-9-december-2026).
+
+Earlier checks included one provider smoke query returning three sources and two
+pytest/Click investigations that did not search. The xUnit trial now demonstrates
+live agent-led retrieval and citation, not only connectivity. Backend tests use
+mocked search responses; they cover cached sections and rejection of web-only
+findings but do not prove live availability. A labeled comparison dataset is
+still needed to evaluate whether research improves diagnosis quality.
 
 - [Live Trace website](https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io) (homepage returned HTTP 200 on 9 December 2026; this does not verify a paid investigation).
 - The reference deployment uses South India. Personal subscription identifiers and deployment parameter files are not distributed.
