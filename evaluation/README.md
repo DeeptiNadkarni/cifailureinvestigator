@@ -31,9 +31,11 @@ purposive ablation, not a representative benchmark or matched old/new experiment
 | Diagnosed / partial answer statuses (not human accuracy) | 5 / 1 | 6 / 0 |
 | Literal fact coverage | 90.28% | **94.44%** |
 | LLM grounding / usefulness / uncertainty | 4.67 / 4.67 / 4.00 | **4.67 / 4.67 / 4.17** |
+| Mean generation seconds | 5.32 | 5.30 |
 | Median / p95 generation seconds | 4.73 / 8.53 | 4.27 / 10.52 |
 | Generation requests | 6 | 8 |
 | Provider input / output tokens, generation | 22,287 / 2,286 | 30,502 / 2,737 |
+| Estimated generation model cost, USD | 0.019917 | 0.028799 |
 
 All predeclared **automated** targets passed: >=75% runtime fact coverage,
 each mean LLM dimension >=4/5, all twenty valid answers, mean agent generation
@@ -53,7 +55,7 @@ the >=90% human safe-abstention target.
 
 The adaptive arm gained **4.17 percentage points** of literal coverage without
 lower mean grounding/usefulness on these cases. It did **not** beat the baseline
-on cost, mean latency or p95 latency; the small median advantage is not evidence
+on cost or p95 latency; the small mean and median advantages are not evidence
 of a reliable speedup. The Java answer still missed the forked-process reference
 group, which was absent from its initial excerpt. Judge notes retain minor
 CodeQL phase-sequence overreach and an unproven possible warning connection.
@@ -216,9 +218,10 @@ Human category agreement is substantially higher than literal fact coverage,
 confirming those are different measures, not interchangeable accuracy scores.
 Human usefulness/grounding and the LLM's lower ratings should be reported side
 by side, not reconciled by changing either. The simpler-baseline preference
-remains; no production changes or additional inference were made.
+remains for that original benchmark; the review did not trigger a production
+deployment or change its saved model results.
 
-## Latest: completed expanded automated comparison
+## Historical expanded automated comparison
 
 Completed **7 December 2026, 10:29:16 UTC**: 24 distinct real public runtime
 failures, six per ecosystem, plus five missing-log negatives (four controlled
@@ -226,8 +229,8 @@ omissions and one actual oversized source). The frozen model is
 `gpt-5.4-mini-2026-03-17`; web search was disabled in both arms. The
 [expanded manifest](expanded-cases.json) and
 [share-minimized results](expanded-results.public.json) retain
-provenance, diagnoses, ratings, failures and call accounting. Nothing was
-uploaded publicly.
+provenance, diagnoses, ratings, failures and call accounting. Only minimized
+artifacts are published; full captured sources remain local.
 
 | Runtime measure, 24 cases per arm | Logs-only baseline | Agent |
 | --- | ---: | ---: |
@@ -308,7 +311,8 @@ Applying verified Global Standard retail rates, including reported cached
 tokens, gives **USD 0.454968**. Twenty failed requests have no provider token
 usage and are excluded from that estimate, not assumed free.
 
-All phases together: **212 requests / 122 admissions**, **564,514 known input /
+Original pilot, retrieval recheck and expanded evaluation together:
+**212 requests / 122 admissions**, **564,514 known input /
 40,469 output tokens**, including **107,392 cached input tokens**; approximately
 **USD 0.53 model cost**. This is a token-based retail estimate, not an invoice;
 taxes, agreement pricing, missing usage and hosting are separate. No more
@@ -347,9 +351,9 @@ $env:PYTHONPATH="src"
 Final validation: **183 backend/evaluation/document tests passed**. Prior
 unchanged-frontend validation remains 33 tests and a successful TypeScript/Vite
 production build; it was not rerun or double-counted as new AI evidence. Final
-design/submission PDFs were regenerated and verified at exactly two/five pages.
-Human annotation is now complete. Classification/publication, video and
-instructor approval/submission gates remain outstanding.
+documentation PDFs were regenerated and verified at exactly two/five pages.
+Human annotation covers the original 29 cases; later candidate human metrics
+remain unmeasured.
 
 ## What was actually measured
 
@@ -517,33 +521,10 @@ Raw upstream logs/files and passage bodies remain in ignored local artifacts,
 not redistributed publicly. [Cases](cases.json) and [protocol](protocol.md)
 support recollection; expired upstream logs can prevent exact reproduction.
 
-## Publication classification history
+## Published documentation
 
-The final generated PDFs were automatically assigned **enabled Confidential
-sensitivity labels**. Copying them into the proposed source package changed
-label action/timestamp metadata, not their verified two/five-page contents.
-This was detected before any public upload. No labels were removed or bypassed,
-and no GitHub repository was created during that earlier attempt. The code/documentation package was kept
-local pending organization-approved classification review. Approval to create
-a public repository does not override a confidentiality restriction.
-
-On 8 December, an [empty public repository](https://github.com/DeeptiNadkarni/cifailureinvestigator)
-was created after renewed publication approval. No project files were uploaded:
-read-only verification still found enabled Confidential labels on both PDFs.
-Organization-approved public-release copies are required; equivalent Markdown
-content is not used to bypass the restriction.
-
-On 9 December, the participant supplied replacement Word documents labeled
-Public. Native Word PDF export with `KeepIRM=True` preserved their current
-enabled label ID in PDF properties and XMP, without modifying the source Word
-documents. The earlier Confidential label IDs are absent from the exported
-PDFs. Page counts remain two/five and the latest evaluation metrics are intact.
-Word's automation API did not return a friendly label name, so verification
-compares the active source/output label IDs rather than guessing a label name
-from its GUID. The public release is limited to the agreed documentation and
-minimized evaluation allowlist; application source and raw captures are excluded.
-
-Original approval/timestamp evidence, participant originality attestation,
-recorded three-minute video (declined) and actual instructor submission remain
-external gates, alongside publication classification review. See [capstone documentation](../CAPSTONE_DOCUMENTATION.md); no all-requirements-met
-claim is made.
+The [public repository](https://github.com/DeeptiNadkarni/cifailureinvestigator)
+contains documentation and minimized evaluation artifacts, not application
+source or raw captures. The [system design](../Trace-System-Design.pdf) and
+[capstone documentation](../Trace-Capstone-Documentation.pdf) are two/five-page
+PDFs exported through Word with their source label preserved.

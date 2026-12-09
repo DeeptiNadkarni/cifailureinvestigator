@@ -2,8 +2,7 @@
 
 This is a small, purposive capstone benchmark, not a statistically representative
 claim about all GitHub Actions failures. No model-generated cases or fabricated
-scores are permitted. Originality and prior design approval require participant
-attestation; an evaluation cannot establish them.
+scores are permitted.
 
 ## Question and approaches
 
@@ -121,7 +120,7 @@ Recheck command (requires the separately approved extended cap):
 
 ## Expanded evaluation (declared before expanded inference)
 
-The participant supplied the original submitted three-page design, chose to
+The participant supplied the original three-page design, chose to
 evaluate **current agentic evidence retrieval**, and agreed to perform human
 review. The original curated lexical guidance corpus is no longer implemented.
 This expansion evaluates log/file retrieval, not lexical-guidance or vector
@@ -157,7 +156,7 @@ One successful candidate gets an individual judge; failures remain failures.
 Report same-model/self-judging and paired-position bias, missing judgments and
 the earlier demonstrated judge-calibration failure.
 
-Human goals retained from the submitted design:
+Human goals retained from the design:
 
 - Category agreement >=80% across all 24 runtime cases, generation failures
   count incorrect; report both arms and marked development cases separately.

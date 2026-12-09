@@ -13,11 +13,10 @@ unpublished workspace files are not available in the public repository.
 - [Capstone documentation (PDF)](Trace-Capstone-Documentation.pdf) / [Markdown](CAPSTONE_DOCUMENTATION.md).
 - [System design (PDF)](Trace-System-Design.pdf) / [Markdown](SYSTEM_DESIGN.md).
 - [Evaluation results and methodology](evaluation/README.md), [pre-inference protocol](evaluation/protocol.md), [original case definitions](evaluation/cases.json) and [original measured outcomes](evaluation/results.public.json).
-- [Expanded 24-run manifest](evaluation/expanded-cases.json), [measured expanded outcomes](evaluation/expanded-results.public.json) and [human-review tooling](scripts/capstone_review.py). Both approaches completed/judged all 24 runtime cases; participant review is complete. Human category agreement: 87.5% each; agent finding support: 91.43%, usefulness: 4/5, safe abstention: 20% (below 90% target). See the evaluation report for denominators and review limitations; the baseline remains preferred for this dataset.
-- [Three-minute recording outline](docs/demo-script.md), **not a recorded video**.
+- [Expanded 24-run manifest](evaluation/expanded-cases.json) and [measured expanded outcomes](evaluation/expanded-results.public.json). Human-review tooling is available in the full local workspace as `scripts/capstone_review.py`, not in this documentation release. Both approaches completed/judged all 24 runtime cases; participant review is complete. Human category agreement: 87.5% each; agent finding support: 91.43%, usefulness: 4/5, safe abstention: 20% (below 90% target). See the evaluation report for denominators and review limitations; the baseline remains preferred for this dataset.
 - [Latest adaptive comparison](evaluation/README.md#latest-prospective-adaptive-evidence-first-comparison): six runtime cases reached 94.44% fact coverage and LLM grounding/usefulness/uncertainty 4.67/4.67/4.17. Nine of ten total cases used one generation. All four controlled omissions returned valid abstentions; new human scores remain unmeasured. Baseline cost/p95 remain better; no deployment or general improvement claim.
 
-Retrieval is evidence-first agentic RAG; embeddings/vector retrieval are not implemented or claimed. The participant selected this current retrieval design for evaluation rather than restoring the original lexical guidance corpus. Administrative deliverable status and historical execution notes are separate from the technical documents in [evaluation](evaluation/README.md).
+Retrieval is evidence-first agentic RAG; embeddings/vector retrieval are not implemented or claimed. The participant selected this current retrieval design for evaluation rather than restoring the original lexical guidance corpus. Historical evaluation execution notes are reported in [evaluation](evaluation/README.md).
 
 **PDF label preservation:** the current PDFs were exported through Microsoft Word from the participant-supplied Public-labeled Word documents. Their enabled label ID matches the Word documents in both PDF properties and XMP; the earlier Confidential label IDs are absent. No source labels were edited or stripped. The [public repository](https://github.com/DeeptiNadkarni/cifailureinvestigator) is limited to the documentation and minimized evaluation release described above.
 
@@ -34,7 +33,6 @@ frontend/                            React UI and browser tests
 infra/                               Bicep and generic deployment parameters
 scripts/                             Evaluation, PDF rendering and safe packaging
 tests/                               Backend, evaluation and document tests
-docs/                                Supporting demo outline
 .local/                              Ignored captures and human review; not published
 ```
 
@@ -62,9 +60,12 @@ The documentation/evaluation organization follows [Meeting to Action](https://gi
 - Local Azure CLI sign-in and the **Cognitive Services OpenAI User** role on that resource (or equivalent inference permission). Model calls incur normal usage charges.
 - Optional server-side GitHub token. Even public Actions log downloads may require authentication; use the least privilege needed for read-only Actions on the target public repository. Private repositories are always rejected, including when a configured token could read them.
 
-Tests mock external services; a live Azure/GitHub investigation is still required.
+Unit tests mock external services; recorded live and evaluation evidence is reported separately below.
 
 ## Local development (PowerShell)
+
+These instructions require the full development workspace, not a checkout of
+the documentation-only public repository.
 
 Run from the repository root. Install commands below require your approval before execution.
 
@@ -193,19 +194,19 @@ The model may conclude immediately when the supplied evidence answers the task; 
 
 If no key is configured, research remains unavailable and results explicitly say that only run logs and repository files were reviewed. `/readyz` reports research configuration without checking quota or making a billed search. Mocked tests do not establish live search availability; verify one provider-backed investigation after secure key setup.
 
-The deployed integration was verified with one container-side provider smoke query, which returned three extracted sources. Two live regression investigations (pytest and Click) completed with explicit insufficient-evidence answers and did not request web search. This verifies provider connectivity and optional-search behavior, not an improvement in diagnosis accuracy or a live model-generated finding citing web evidence. Backend tests cover retrieved web IDs, cached follow-up sections and rejection of web-only diagnoses; browser checks cover source links and provenance display. A labeled comparison dataset is still needed to evaluate research quality.
+The deployed integration was verified with one container-side provider smoke query, which returned three extracted sources. Two live regression investigations (pytest and Click) completed with explicit insufficient-evidence answers and did not request web search. These historical checks verify provider connectivity and optional-search behavior at the time, not current availability, an improvement in diagnosis accuracy or a live model-generated finding citing web evidence. Backend tests cover retrieved web IDs, cached follow-up sections and rejection of web-only diagnoses; browser checks cover source links and provenance display. A labeled comparison dataset is still needed to evaluate research quality.
 
-- App: https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io
+- Historical deployment URL (current availability not rechecked): https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io
 - The reference deployment uses South India. Personal subscription identifiers and deployment parameter files are not distributed.
 - Historical live verification before web-research integration: https://github.com/pallets/click/actions/runs/42570499069. The app returned a cited diagnosis of Python-download HTTP 504 failures. The model was invoked using managed identity. This does not verify the new external search provider.
 - The UI, asset delivery, health/readiness endpoints and Azure-backed allowance were checked. Hosting scales to zero, so the first request can be slow.
-- Illustrative infrastructure cost: USD 5.43-9.12/month plus usage. Using the existing illustrative model rates (USD 0.75/million input and USD 4.50/million output tokens), 1,800 AI actions using full default token allowances imply USD 75.60 model usage plus hosting, or USD 81.03-84.72 over 30 days. This is not a newly verified Azure price quote or billing ceiling; actual token usage, traffic, taxes and service pricing can differ. The user approved raising the daily shared allowance to 60; per-action token limits were not raised. Paid web search was not enabled.
+- Token-based model cost estimates for completed evaluations appear in the [evaluation report](evaluation/README.md). They are not invoices, hosting estimates or billing ceilings. The shared daily allowance is 60; per-action token limits remain unchanged.
 
 The GitHub token is a Key Vault reference, not a deployment parameter value. The current reference pins the corrected secret version to avoid stale credentials. To rotate it, create a new Key Vault version yourself, update `githubTokenSecretUri` in `infra\main.parameters.json` to that version's URI, redeploy, and restart the active revision to refresh its environment. Do not fetch the token value into commands, chat or source files. Track the GitHub token's own expiry separately from Key Vault expiry.
 
 ### Redeploy
 
-Use your isolated Azure CLI profile, not a default/shared work profile. Create an ignored `infra\main.parameters.json` from [the generic example](infra/main.parameters.example.json) if you do not already have one, then replace all placeholders and review pricing/quota before any deployment. Never overwrite an existing deployment's parameters blindly.
+Use your isolated Azure CLI profile, not a default/shared work profile. In the full workspace, create an ignored `infra\main.parameters.json` from the generic `infra/main.parameters.example.json` if you do not already have one, then replace all placeholders and review pricing/quota before any deployment. Neither file is included in this documentation release. Never overwrite an existing deployment's parameters blindly.
 
 ```powershell
 $env:AZURE_CONFIG_DIR = 'C:\your\isolated-azure-profile'
@@ -236,7 +237,7 @@ These commands delete Azure resources and are provided for deliberate cleanup, n
 az group delete --subscription YOUR-SUBSCRIPTION-ID --name YOUR-RESOURCE-GROUP --yes --no-wait
 ```
 
-Revoke the dedicated GitHub token when retiring the demo. Optional next steps are a larger independently adjudicated evaluation set and spend alerts (not hard caps). No orphaned resource groups were created.
+Revoke the dedicated GitHub token when retiring the demo. Optional next steps are a larger independently adjudicated evaluation set and spend alerts (not hard caps).
 
 ## Failure analysis: attempts and pivots
 
@@ -265,7 +266,7 @@ $env:PYTHONPATH = 'src'
 .\.venv\Scripts\python.exe scripts\render_capstone_docs.py --input CAPSTONE_DOCUMENTATION.md --output Trace-Capstone-Documentation.pdf --expected-pages 5
 ```
 
-Page rendering rejects overflow beyond the exact declared count. The development-only PDF dependencies are not included in the production image. [Submission staging](scripts/New-SubmissionRepository.ps1) copies an explicit allowlist to a new directory and does not initialize Git, upload credentials, or publish automatically.
+Page rendering rejects overflow beyond the exact declared count. The development-only PDF dependencies are not included in the production image. The local packaging script `scripts/New-SubmissionRepository.ps1` copies an explicit allowlist to a new directory and does not initialize Git, upload credentials, or publish automatically; that helper is not part of this documentation release.
 
 The Markdown renderer above does not inherit Word sensitivity labels. The
 current release PDFs were instead exported from the participant-provided
@@ -316,4 +317,4 @@ Invoke-RestMethod http://localhost:8000/readyz
 
 No persisted reports, visitor accounts, branch modification, reproduction execution, artifacts/Surefire-report downloads, vector store, or incremental event streaming. Oversized files/logs are still rejected rather than downloaded indefinitely. Failure-focused selection is heuristic, so unfamiliar errors or context can still be omitted; follow-up reads recover sections only within sources that passed the download caps, and within the original model/tool budgets. Missing logs and ambiguous failures can still result in insufficient evidence. Root manifests and sampled logs drive ecosystem detection: deeply nested monorepos, custom runners, and unfamiliar log formats can be labeled unsupported. File discovery is not a recursive repository crawl; the agent can inspect a path from logs or root hints. Maven, not Gradle, is supported. Attempt-specific URLs are rejected rather than silently mixing attempts. Unknown GitHub log-host patterns fail closed and may need a narrowly verified allowlist update.
 
-The frontend lockfile is included. Use `npm ci` for reproducible subsequent frontend installs. An end-to-end investigation requires real public run data, retained logs, working Azure identity, and a configured model.
+The full development workspace includes the frontend lockfile. Use `npm ci` for reproducible subsequent frontend installs there. An end-to-end investigation requires real public run data, retained logs, working Azure identity, and a configured model.
