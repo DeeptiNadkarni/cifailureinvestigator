@@ -523,6 +523,10 @@ support recollection; expired upstream logs can prevent exact reproduction.
 
 ## Published documentation
 
+The [live Trace app](https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io)
+is separate from the frozen evaluation snapshots. Availability and the shared
+AI allowance can change; evaluation candidates were not automatically deployed.
+
 The [public repository](https://github.com/DeeptiNadkarni/cifailureinvestigator)
 contains documentation and minimized evaluation artifacts, not application
 source or raw captures. The [system design](../Trace-System-Design.pdf) and

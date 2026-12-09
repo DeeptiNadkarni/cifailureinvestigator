@@ -2,6 +2,8 @@
 
 A read-only, evidence-grounded dashboard for investigating failures in public GitHub Actions runs.
 
+**Live website:** [Open Trace](https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io). Shared AI allowance applies; the first request can be slow.
+
 **Documentation-only release:** this public repository contains the agreed
 documentation and minimized evaluation artifacts. Application source, deployment
 configuration, helper scripts and raw captures described below belong to the
@@ -196,7 +198,7 @@ If no key is configured, research remains unavailable and results explicitly say
 
 The deployed integration was verified with one container-side provider smoke query, which returned three extracted sources. Two live regression investigations (pytest and Click) completed with explicit insufficient-evidence answers and did not request web search. These historical checks verify provider connectivity and optional-search behavior at the time, not current availability, an improvement in diagnosis accuracy or a live model-generated finding citing web evidence. Backend tests cover retrieved web IDs, cached follow-up sections and rejection of web-only diagnoses; browser checks cover source links and provenance display. A labeled comparison dataset is still needed to evaluate research quality.
 
-- Historical deployment URL (current availability not rechecked): https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io
+- [Live Trace website](https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io) (homepage returned HTTP 200 on 9 December 2026; this does not verify a paid investigation).
 - The reference deployment uses South India. Personal subscription identifiers and deployment parameter files are not distributed.
 - Historical live verification before web-research integration: https://github.com/pallets/click/actions/runs/42570499069. The app returned a cited diagnosis of Python-download HTTP 504 failures. The model was invoked using managed identity. This does not verify the new external search provider.
 - The UI, asset delivery, health/readiness endpoints and Azure-backed allowance were checked. Hosting scales to zero, so the first request can be slow.

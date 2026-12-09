@@ -1,5 +1,5 @@
 # Trace / CI Failure Investigator
-## Capstone Project Documentation
+## Capstone Project Documentation | [Live app](https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io)
 **Purpose:** Turn one failed public GitHub Actions run into an evidence-grounded explanation, concrete next checks and explicit unknowns.
 **Technology:** Python 3.12, FastAPI, React/TypeScript, Azure OpenAI, Pydantic, Azure Container Apps and Azure Table Storage.
 

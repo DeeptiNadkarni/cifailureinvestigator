@@ -1,5 +1,5 @@
 # Trace / CI Failure Investigator
-## System Design Document
+## System Design Document | [Live app](https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io)
 **Scope:** Read-only investigation of one public GitHub Actions failure.
 **Runtime:** Python 3.12, FastAPI, React/TypeScript. **AI:** Azure OpenAI, native bounded tool loop.
 
