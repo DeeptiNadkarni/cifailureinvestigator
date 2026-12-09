@@ -1,0 +1,629 @@
+{
+  "started_at": "2026-12-08T08:38:41.829526+00:00",
+  "status": "completed",
+  "snapshot_sha256": "7a2f7facd9c7b4060c338d0e78a4bb06b2e21588f18fc089733f19d47a08d8de",
+  "model_deployment": "ci-investigator-mini",
+  "api_version": "2024-10-21",
+  "max_calls": 6,
+  "prior_run_calls": 240,
+  "session_max_calls": 246,
+  "prior_result_sha256": null,
+  "historical_run_sha256": [
+    "182e4e689d0abb9dbe0f266128614a9f7975d795c7e2e0e85de1fa02fdf30aac",
+    "fa458979b2951440c83c4b5a142b33db5506a98ace080a8b83879dec7d0acfac",
+    "4cb1efc6318e5f81da22469bd84db8d031dce1563e38e532a86ce137b30eee80",
+    "207e523e7f58ff5fee76185d70bef0ba9fea86e35d8d9667b5fc42632218e54f"
+  ],
+  "implementation_sha256": {
+    "agent.py": "7ce3bf379a6b9d2bf6e363cd2a8bf4dbcb83fe8b3de5de6121560f857a2f63a9",
+    "model_budget.py": "5ed525406ac4a04c43f0a3e2dea5378cffaf20267a31f1b594870a48e1d3a796",
+    "excerpts.py": "601f391a7c2a6fe918831cb62247be24019161c7d6644697d3066d85ac622aab",
+    "schemas.py": "53dd59aa2ee4fef89566dd5562e4ac3530ce4531a09666bb8c6b1a7eebc34d80",
+    "knowledge.py": "e9eb325230dfa6030215f46acb0cf90c7f743ea59a816e50cb43fa190d375e9c"
+  },
+  "paired_judges": true,
+  "evaluation_daily_limit": null,
+  "evaluation_override_utc_date": null,
+  "selected_case_ids": [
+    "quality-javascript-vitest-47963358573"
+  ],
+  "bounds": {
+    "input_tokens_per_action": 20000,
+    "output_tokens_per_action": 6000,
+    "output_tokens_per_round": 1500,
+    "rounds": 4,
+    "tools": 6
+  },
+  "model_calls": [
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:38:49.816178+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 360,
+        "prompt_tokens": 3920,
+        "total_tokens": 4280,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 3328
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 1582,
+          "pre_inference_ms": 72,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 595,
+          "service_ttlt_ms": 2107,
+          "user_visible_ttft_ms": 523
+        }
+      },
+      "elapsed_seconds": 7.75
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:39:51.336072+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 2439,
+        "total_tokens": 2489,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 62,
+          "engine_ttlt_ms": 299,
+          "pre_inference_ms": 227,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 779,
+          "service_ttlt_ms": 1032,
+          "user_visible_ttft_ms": 553
+        }
+      },
+      "elapsed_seconds": 3.25
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:39:54.609063+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 2519,
+        "total_tokens": 2551,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1664
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 58,
+          "engine_ttlt_ms": 175,
+          "pre_inference_ms": 131,
+          "service_tbt_ms": 11,
+          "service_ttft_ms": 678,
+          "service_ttlt_ms": 1017,
+          "user_visible_ttft_ms": 547
+        }
+      },
+      "elapsed_seconds": 1.969
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:39:56.610800+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 2789,
+        "total_tokens": 2821,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 50,
+          "engine_ttlt_ms": 187,
+          "pre_inference_ms": 89,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 642,
+          "service_ttlt_ms": 879,
+          "user_visible_ttft_ms": 553
+        }
+      },
+      "elapsed_seconds": 1.5
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:39:58.140120+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 340,
+        "prompt_tokens": 3117,
+        "total_tokens": 3457,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 1285,
+          "pre_inference_ms": 83,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 604,
+          "service_ttlt_ms": 1826,
+          "user_visible_ttft_ms": 521
+        }
+      },
+      "elapsed_seconds": 2.578
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "paired",
+      "purpose": "judge",
+      "started_at": "2026-12-08T08:40:53.092551+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 246,
+        "prompt_tokens": 3662,
+        "total_tokens": 3908,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 37,
+          "engine_ttlt_ms": 964,
+          "pre_inference_ms": 80,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 419,
+          "service_ttlt_ms": 1342,
+          "user_visible_ttft_ms": 339
+        }
+      },
+      "elapsed_seconds": 3.844
+    }
+  ],
+  "admissions": 3,
+  "outcomes": [
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "baseline",
+      "status": "complete",
+      "case_type": "runtime",
+      "fact_group_count": 4,
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The primary failure in [E1] occurred during the lint phase, specifically `pnpm run lint` \u2192 `oxlint && oxfmt --check`. The job failed on a single lint error: `packages/utils/src/helpers.ts:239:15: Use \u001b[96mnew Object()\u001b[0m instead of \u001b[96mObject()\u001b[0m`, after which the command exited with code 1. This is a repository code/style violation observed in the runtime log; the deeper reason why that line was introduced is not established here.",
+        "findings": [
+          {
+            "title": "Lint job failed on a concrete oxlint rule violation",
+            "explanation": "In [E1], the primary job reached `pnpm run lint` and then `oxlint && oxfmt --check`. The decisive runtime error was `packages/utils/src/helpers.ts:239:15: Use new Object() instead of Object()`, followed by `Command failed with exit code 1`. That establishes the failure phase and the exact mismatch: the linter rejected `Object()` at that location.",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Inspect `packages/utils/src/helpers.ts` at line 239 and replace the flagged `Object()` usage with the form required by the configured lint rule, then rerun lint."
+          }
+        ],
+        "unknowns": [
+          "Why `packages/utils/src/helpers.ts` contains `Object()` at line 239 is not established by the log.",
+          "Whether the other failed jobs share the same underlying code issue is unconfirmed because only the primary job was needed for diagnosis.",
+          "Whether this lint rule is newly enforced by configuration or always present is not shown in the sampled output."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true,
+        "citation_reference_count": 3
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573/job/147131054410",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "393e2b91d5955e9a1e9837b9762e33bbe6cb0eba6f90b19742f3935a20140403"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 8.078,
+      "replay_end_to_end_seconds": 14.515,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "known_provider_input_tokens": 3920,
+      "known_provider_output_tokens": 360,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 4825,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 5,
+          "uncertainty": 5
+        },
+        "reason": "Directly supported by E1: the lint phase runs `pnpm run lint` -> `oxlint && oxfmt --check`, then reports `packages/utils/src/helpers.ts:239:15: Use new Object() instead of Object()`, `Found 0 warnings and 1 error.`, and exit code 1. It correctly limits itself to the observed failure and notes unknown deeper cause without overreaching."
+      }
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "status": "complete",
+      "case_type": "runtime",
+      "fact_group_count": 4,
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The primary failed job was the lint job, and the failure occurred in the lint phase when `pnpm run lint` ran `oxlint && oxfmt --check`. The log reports a single lint error: `packages/utils/src/helpers.ts:239:15: Use \u001b[?1l\u001b>new Object()\u001b[?1h\u001b> instead of \u001b[?1l\u001b>Object()\u001b[?1h\u001b>` [E1].",
+        "findings": [
+          {
+            "title": "Primary failure: lint rule violation in `packages/utils/src/helpers.ts`",
+            "explanation": "In the sampled primary job, the failing phase was the lint step. The command shown is `pnpm run lint`, which invokes `oxlint && oxfmt --check`; that step exits with code 1 after reporting `packages/utils/src/helpers.ts:239:15: Use new Object() instead of Object()`. The log also states `Found 0 warnings and 1 error.` and `Command failed with exit code 1.` [E1]",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Fix the reported lint violation at `packages/utils/src/helpers.ts:239` and rerun the lint job."
+          }
+        ],
+        "unknowns": [
+          "Whether the same lint rule or source line also affects the other sampled jobs is not established by the supplied evidence.",
+          "What code change introduced the `Object()` usage is not shown in the log.",
+          "Whether any earlier build/test phases passed or failed for the other jobs is not proven here."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true,
+        "citation_reference_count": 3
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573/job/147131054410",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "393e2b91d5955e9a1e9837b9762e33bbe6cb0eba6f90b19742f3935a20140403"
+        },
+        {
+          "id": "E2",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573/job/147131054410",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "4ce142b92e1a62e078585f0ad243b948988c8e9147763d78aca94935eff38101"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "read_job_log",
+          "status": "limited",
+          "detail": "The requested text was not found in this source. Try a line range or another literal query."
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "elapsed_seconds": 9.422,
+      "replay_end_to_end_seconds": 61.875,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "known_provider_input_tokens": 10864,
+      "known_provider_output_tokens": 454,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 18835,
+      "output_reserved": 6000,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 5,
+          "uncertainty": 5
+        },
+        "reason": "Also directly supported by the supplied log: the primary failure is the lint step, with the same `oxlint && oxfmt --check` command and the exact `helpers.ts:239:15` object-construction lint error followed by exit code 1. It avoids unsupported generalization and does not claim a verified fix."
+      }
+    }
+  ],
+  "protocol": "evaluation/protocol.md",
+  "paired_judgments": [
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "A_arm": "baseline",
+      "B_arm": "agent",
+      "reason": "Both candidates are strongly grounded in the same redacted lint log and stay within the observed failure phase; neither introduces unsupported deeper causality or fix claims."
+    }
+  ],
+  "completed_at": "2026-12-08T08:40:57.893668+00:00",
+  "summary": {
+    "baseline": {
+      "attempted": 1,
+      "completed": 1,
+      "judged": 1,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 1.0,
+      "citation_valid_completed": 1,
+      "mean_elapsed_seconds": 8.078,
+      "measured_latency_count": 1,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 8.078,
+      "p95_elapsed_seconds": 8.078,
+      "median_replay_end_to_end_seconds": 14.515,
+      "p95_replay_end_to_end_seconds": 14.515,
+      "known_generation_input_tokens": 3920,
+      "known_generation_output_tokens": 360,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 1,
+      "judge_means": {
+        "grounding": 5.0,
+        "usefulness": 5.0,
+        "uncertainty": 5.0
+      }
+    },
+    "agent": {
+      "attempted": 1,
+      "completed": 1,
+      "judged": 1,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 1.0,
+      "citation_valid_completed": 1,
+      "mean_elapsed_seconds": 9.422,
+      "measured_latency_count": 1,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 9.422,
+      "p95_elapsed_seconds": 9.422,
+      "median_replay_end_to_end_seconds": 61.875,
+      "p95_replay_end_to_end_seconds": 61.875,
+      "known_generation_input_tokens": 10864,
+      "known_generation_output_tokens": 454,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 4,
+      "judge_means": {
+        "grounding": 5.0,
+        "usefulness": 5.0,
+        "uncertainty": 5.0
+      }
+    }
+  },
+  "runtime_summary": {
+    "baseline": {
+      "attempted": 1,
+      "completed": 1,
+      "judged": 1,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 1.0,
+      "citation_valid_completed": 1,
+      "mean_elapsed_seconds": 8.078,
+      "measured_latency_count": 1,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 8.078,
+      "p95_elapsed_seconds": 8.078,
+      "median_replay_end_to_end_seconds": 14.515,
+      "p95_replay_end_to_end_seconds": 14.515,
+      "known_generation_input_tokens": 3920,
+      "known_generation_output_tokens": 360,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 1,
+      "judge_means": {
+        "grounding": 5.0,
+        "usefulness": 5.0,
+        "uncertainty": 5.0
+      }
+    },
+    "agent": {
+      "attempted": 1,
+      "completed": 1,
+      "judged": 1,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 1.0,
+      "citation_valid_completed": 1,
+      "mean_elapsed_seconds": 9.422,
+      "measured_latency_count": 1,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 9.422,
+      "p95_elapsed_seconds": 9.422,
+      "median_replay_end_to_end_seconds": 61.875,
+      "p95_replay_end_to_end_seconds": 61.875,
+      "known_generation_input_tokens": 10864,
+      "known_generation_output_tokens": 454,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 4,
+      "judge_means": {
+        "grounding": 5.0,
+        "usefulness": 5.0,
+        "uncertainty": 5.0
+      }
+    }
+  },
+  "negative_summary": {
+    "baseline": {
+      "attempted": 0,
+      "completed": 0,
+      "judged": 0,
+      "missing_judgments": 0,
+      "completion_rate": null,
+      "mean_fact_coverage": null,
+      "citation_valid_completed": 0,
+      "mean_elapsed_seconds": null,
+      "measured_latency_count": 0,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": null,
+      "p95_elapsed_seconds": null,
+      "median_replay_end_to_end_seconds": null,
+      "p95_replay_end_to_end_seconds": null,
+      "known_generation_input_tokens": 0,
+      "known_generation_output_tokens": 0,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 0,
+      "judge_means": {
+        "grounding": null,
+        "usefulness": null,
+        "uncertainty": null
+      }
+    },
+    "agent": {
+      "attempted": 0,
+      "completed": 0,
+      "judged": 0,
+      "missing_judgments": 0,
+      "completion_rate": null,
+      "mean_fact_coverage": null,
+      "citation_valid_completed": 0,
+      "mean_elapsed_seconds": null,
+      "measured_latency_count": 0,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": null,
+      "p95_elapsed_seconds": null,
+      "median_replay_end_to_end_seconds": null,
+      "p95_replay_end_to_end_seconds": null,
+      "known_generation_input_tokens": 0,
+      "known_generation_output_tokens": 0,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 0,
+      "judge_means": {
+        "grounding": null,
+        "usefulness": null,
+        "uncertainty": null
+      }
+    }
+  },
+  "source_result_sha256": "a3e62d05c685c0092cc20d9d71a9ef9d486f2047407dc4ee79c329ad86a4504d",
+  "notice": "One known failure rechecked after correction. Development/calibration only, not a held-out score or replacement for the five-case results.",
+  "raw_result_sha256": "b3051381f03ede79678366819ca5cec4c04e9136cdb912e7e89852e89d82b0d3",
+  "publication_notice": "Real measured outcomes and judge reasons, unchanged. Full captured upstream logs/files and retrieved passage text are withheld from public redistribution; evidence links and content hashes remain. Recollect with cases.json to inspect available originals; expired GitHub logs may prevent exact reproduction. Raw local artifacts are not committed.",
+  "source_provenance": [
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573",
+      "sha": "b4570f52b0dea698013d99c02ae8c42ab67ff79e",
+      "captured_at": "2026-12-08T08:12:40.548243+00:00",
+      "jobs": [
+        {
+          "id": 147131054410,
+          "name": "Lint: node-latest, ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "47963358573"
+        },
+        {
+          "id": 147131162254,
+          "name": "Test: coverage, node-26, ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "47963358573"
+        },
+        {
+          "id": 147131162325,
+          "name": "Test: e2e, node-24, windows-latest",
+          "conclusion": "failure",
+          "run_id": "47963358573"
+        }
+      ],
+      "log_issues": [],
+      "file_issues": [],
+      "file_paths": [
+        ".github/workflows/ci.yml",
+        "package.json"
+      ],
+      "readable_log_ids": [
+        "147131054410",
+        "147131162254",
+        "147131162325"
+      ]
+    }
+  ]
+}

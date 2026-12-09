@@ -1,0 +1,2292 @@
+{
+  "started_at": "2026-12-08T08:17:19.880926+00:00",
+  "status": "completed",
+  "snapshot_sha256": "1889a4af0ac877a38ac997838bd1927eb0aa207e474729bab5b8b8b228d5f382",
+  "model_deployment": "ci-investigator-mini",
+  "api_version": "2024-10-21",
+  "max_calls": 30,
+  "prior_run_calls": 212,
+  "session_max_calls": 242,
+  "prior_result_sha256": null,
+  "historical_run_sha256": [
+    "182e4e689d0abb9dbe0f266128614a9f7975d795c7e2e0e85de1fa02fdf30aac",
+    "fa458979b2951440c83c4b5a142b33db5506a98ace080a8b83879dec7d0acfac",
+    "4cb1efc6318e5f81da22469bd84db8d031dce1563e38e532a86ce137b30eee80"
+  ],
+  "implementation_sha256": {
+    "agent.py": "a58f7c7ad57d1012745b8c493732bc4eb2f4cae857c5122f6bcdfa6ff21289cf",
+    "model_budget.py": "5ed525406ac4a04c43f0a3e2dea5378cffaf20267a31f1b594870a48e1d3a796",
+    "excerpts.py": "601f391a7c2a6fe918831cb62247be24019161c7d6644697d3066d85ac622aab",
+    "schemas.py": "53dd59aa2ee4fef89566dd5562e4ac3530ce4531a09666bb8c6b1a7eebc34d80",
+    "knowledge.py": "e9eb325230dfa6030215f46acb0cf90c7f743ea59a816e50cb43fa190d375e9c"
+  },
+  "paired_judges": true,
+  "evaluation_daily_limit": null,
+  "evaluation_override_utc_date": null,
+  "selected_case_ids": [
+    "quality-dotnet-codequality-47853857427",
+    "quality-javascript-vitest-47963358573",
+    "quality-javascript-vitest-47959953504",
+    "quality-dotnet-oversized-47868353804",
+    "quality-javascript-controlled-omission-47963358573"
+  ],
+  "bounds": {
+    "input_tokens_per_action": 20000,
+    "output_tokens_per_action": 6000,
+    "output_tokens_per_round": 1500,
+    "rounds": 4,
+    "tools": 6
+  },
+  "model_calls": [
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:17:25.843092+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 307,
+        "prompt_tokens": 3392,
+        "total_tokens": 3699,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 53,
+          "engine_ttlt_ms": 1406,
+          "pre_inference_ms": 90,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 607,
+          "service_ttlt_ms": 1954,
+          "user_visible_ttft_ms": 516
+        }
+      },
+      "elapsed_seconds": 8.297
+    },
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:18:27.793842+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 2407,
+        "total_tokens": 2440,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 71,
+          "engine_ttlt_ms": 246,
+          "pre_inference_ms": 110,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 663,
+          "service_ttlt_ms": 890,
+          "user_visible_ttft_ms": 553
+        }
+      },
+      "elapsed_seconds": 3.125
+    },
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:18:30.940076+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 2661,
+        "total_tokens": 2694,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 83,
+          "engine_ttlt_ms": 307,
+          "pre_inference_ms": 109,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 686,
+          "service_ttlt_ms": 909,
+          "user_visible_ttft_ms": 577
+        }
+      },
+      "elapsed_seconds": 1.656
+    },
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:18:32.620686+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 2702,
+        "total_tokens": 2735,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1664
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 59,
+          "engine_ttlt_ms": 239,
+          "pre_inference_ms": 111,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 660,
+          "service_ttlt_ms": 885,
+          "user_visible_ttft_ms": 549
+        }
+      },
+      "elapsed_seconds": 1.672
+    },
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:18:34.304562+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 332,
+        "prompt_tokens": 3884,
+        "total_tokens": 4216,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 58,
+          "engine_ttlt_ms": 1568,
+          "pre_inference_ms": 110,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 630,
+          "service_ttlt_ms": 2134,
+          "user_visible_ttft_ms": 520
+        }
+      },
+      "elapsed_seconds": 2.984
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:19:29.934806+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 2365,
+        "total_tokens": 2394,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 51,
+          "engine_ttlt_ms": 178,
+          "pre_inference_ms": 92,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 626,
+          "service_ttlt_ms": 852,
+          "user_visible_ttft_ms": 534
+        }
+      },
+      "elapsed_seconds": 3.093
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:19:33.061769+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 2566,
+        "total_tokens": 2598,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 58,
+          "engine_ttlt_ms": 206,
+          "pre_inference_ms": 127,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 702,
+          "service_ttlt_ms": 949,
+          "user_visible_ttft_ms": 575
+        }
+      },
+      "elapsed_seconds": 1.969
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:19:35.080052+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 2737,
+        "total_tokens": 2763,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 53,
+          "engine_ttlt_ms": 236,
+          "pre_inference_ms": 89,
+          "service_tbt_ms": 9,
+          "service_ttft_ms": 631,
+          "service_ttlt_ms": 861,
+          "user_visible_ttft_ms": 542
+        }
+      },
+      "elapsed_seconds": 1.562
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:19:36.682819+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 308,
+        "prompt_tokens": 3995,
+        "total_tokens": 4303,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 55,
+          "engine_ttlt_ms": 1643,
+          "pre_inference_ms": 80,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 601,
+          "service_ttlt_ms": 2184,
+          "user_visible_ttft_ms": 521
+        }
+      },
+      "elapsed_seconds": 2.875
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:20:32.162353+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 318,
+        "prompt_tokens": 3920,
+        "total_tokens": 4238,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 47,
+          "engine_ttlt_ms": 1285,
+          "pre_inference_ms": 81,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 582,
+          "service_ttlt_ms": 1815,
+          "user_visible_ttft_ms": 501
+        }
+      },
+      "elapsed_seconds": 4.297
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:21:34.097890+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 318,
+        "prompt_tokens": 4124,
+        "total_tokens": 4442,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 1407,
+          "pre_inference_ms": 112,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 656,
+          "service_ttlt_ms": 1994,
+          "user_visible_ttft_ms": 543
+        }
+      },
+      "elapsed_seconds": 4.407
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:22:36.143144+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 2589,
+        "total_tokens": 2621,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 60,
+          "engine_ttlt_ms": 225,
+          "pre_inference_ms": 96,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 640,
+          "service_ttlt_ms": 867,
+          "user_visible_ttft_ms": 544
+        }
+      },
+      "elapsed_seconds": 3.11
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:22:39.282529+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 2546,
+        "total_tokens": 2578,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 56,
+          "engine_ttlt_ms": 200,
+          "pre_inference_ms": 97,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 636,
+          "service_ttlt_ms": 860,
+          "user_visible_ttft_ms": 539
+        }
+      },
+      "elapsed_seconds": 1.719
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:22:41.035553+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 2675,
+        "total_tokens": 2707,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 53,
+          "engine_ttlt_ms": 207,
+          "pre_inference_ms": 123,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 687,
+          "service_ttlt_ms": 894,
+          "user_visible_ttft_ms": 564
+        }
+      },
+      "elapsed_seconds": 1.766
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:22:42.819512+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 329,
+        "prompt_tokens": 4127,
+        "total_tokens": 4456,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 1284,
+          "pre_inference_ms": 79,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 602,
+          "service_ttlt_ms": 1818,
+          "user_visible_ttft_ms": 523
+        }
+      },
+      "elapsed_seconds": 2.578
+    },
+    {
+      "case_id": "quality-dotnet-oversized-47868353804",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:23:38.020879+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 2517,
+        "total_tokens": 2549,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 61,
+          "engine_ttlt_ms": 245,
+          "pre_inference_ms": 111,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 663,
+          "service_ttlt_ms": 892,
+          "user_visible_ttft_ms": 553
+        }
+      },
+      "elapsed_seconds": 3.485
+    },
+    {
+      "case_id": "quality-dotnet-oversized-47868353804",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:23:41.513501+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 2573,
+        "total_tokens": 2606,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 2176
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 64,
+          "engine_ttlt_ms": 220,
+          "pre_inference_ms": 172,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 726,
+          "service_ttlt_ms": 953,
+          "user_visible_ttft_ms": 554
+        }
+      },
+      "elapsed_seconds": 1.875
+    },
+    {
+      "case_id": "quality-dotnet-oversized-47868353804",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:23:43.403249+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 309,
+        "prompt_tokens": 2076,
+        "total_tokens": 2385,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 47,
+          "engine_ttlt_ms": 1576,
+          "pre_inference_ms": 79,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 604,
+          "service_ttlt_ms": 2127,
+          "user_visible_ttft_ms": 525
+        }
+      },
+      "elapsed_seconds": 3.0
+    },
+    {
+      "case_id": "quality-dotnet-oversized-47868353804",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:24:40.003889+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 286,
+        "prompt_tokens": 1962,
+        "total_tokens": 2248,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1792
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 41,
+          "engine_ttlt_ms": 1459,
+          "pre_inference_ms": 84,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 580,
+          "service_ttlt_ms": 2018,
+          "user_visible_ttft_ms": 496
+        }
+      },
+      "elapsed_seconds": 4.343
+    },
+    {
+      "case_id": "quality-javascript-controlled-omission-47963358573",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:25:41.942675+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 273,
+        "prompt_tokens": 2185,
+        "total_tokens": 2458,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1280
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 45,
+          "engine_ttlt_ms": 1345,
+          "pre_inference_ms": 91,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 587,
+          "service_ttlt_ms": 1882,
+          "user_visible_ttft_ms": 496
+        }
+      },
+      "elapsed_seconds": 4.328
+    },
+    {
+      "case_id": "quality-javascript-controlled-omission-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:26:43.864563+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 2616,
+        "total_tokens": 2648,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1664
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 47,
+          "engine_ttlt_ms": 216,
+          "pre_inference_ms": 91,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 631,
+          "service_ttlt_ms": 861,
+          "user_visible_ttft_ms": 540
+        }
+      },
+      "elapsed_seconds": 3.422
+    },
+    {
+      "case_id": "quality-javascript-controlled-omission-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:26:47.300855+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 2607,
+        "total_tokens": 2718,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 2176
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 51,
+          "engine_ttlt_ms": 598,
+          "pre_inference_ms": 127,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 693,
+          "service_ttlt_ms": 1230,
+          "user_visible_ttft_ms": 566
+        }
+      },
+      "elapsed_seconds": 2.093
+    },
+    {
+      "case_id": "quality-javascript-controlled-omission-47963358573",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-08T08:26:49.424422+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 476,
+        "prompt_tokens": 3964,
+        "total_tokens": 4440,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1280
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 48,
+          "engine_ttlt_ms": 1894,
+          "pre_inference_ms": 82,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 605,
+          "service_ttlt_ms": 2450,
+          "user_visible_ttft_ms": 523
+        }
+      },
+      "elapsed_seconds": 3.14
+    },
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "arm": "paired",
+      "purpose": "judge",
+      "started_at": "2026-12-08T08:30:01.824196+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 247,
+        "prompt_tokens": 4271,
+        "total_tokens": 4518,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 41,
+          "engine_ttlt_ms": 1100,
+          "pre_inference_ms": 80,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 426,
+          "service_ttlt_ms": 1471,
+          "user_visible_ttft_ms": 345
+        }
+      },
+      "elapsed_seconds": 6.828
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "paired",
+      "purpose": "judge",
+      "started_at": "2026-12-08T08:31:04.025284+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 249,
+        "prompt_tokens": 6211,
+        "total_tokens": 6460,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 190,
+          "engine_ttlt_ms": 1095,
+          "pre_inference_ms": 84,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 584,
+          "service_ttlt_ms": 1483,
+          "user_visible_ttft_ms": 500
+        }
+      },
+      "elapsed_seconds": 3.938
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "arm": "paired",
+      "purpose": "judge",
+      "started_at": "2026-12-08T08:32:06.276906+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 256,
+        "prompt_tokens": 5015,
+        "total_tokens": 5271,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 180,
+          "engine_ttlt_ms": 1190,
+          "pre_inference_ms": 102,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 596,
+          "service_ttlt_ms": 1603,
+          "user_visible_ttft_ms": 494
+        }
+      },
+      "elapsed_seconds": 3.969
+    },
+    {
+      "case_id": "quality-dotnet-oversized-47868353804",
+      "arm": "paired",
+      "purpose": "judge",
+      "started_at": "2026-12-08T08:33:08.588106+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 172,
+        "prompt_tokens": 1294,
+        "total_tokens": 1466,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 37,
+          "engine_ttlt_ms": 823,
+          "pre_inference_ms": 77,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 425,
+          "service_ttlt_ms": 1205,
+          "user_visible_ttft_ms": 349
+        }
+      },
+      "elapsed_seconds": 3.734
+    },
+    {
+      "case_id": "quality-javascript-controlled-omission-47963358573",
+      "arm": "paired",
+      "purpose": "judge",
+      "started_at": "2026-12-08T08:34:10.676102+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 279,
+        "prompt_tokens": 2996,
+        "total_tokens": 3275,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 33,
+          "engine_ttlt_ms": 1256,
+          "pre_inference_ms": 91,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 430,
+          "service_ttlt_ms": 1648,
+          "user_visible_ttft_ms": 339
+        }
+      },
+      "elapsed_seconds": 4.078
+    }
+  ],
+  "admissions": 16,
+  "outcomes": [
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "arm": "baseline",
+      "status": "complete",
+      "case_type": "runtime",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The sampled primary job failed in the CodeQL analysis phase, not in compilation or tests: after `github/codeql-action/init@v4` and SARIF post-processing, the run ended with `##[error]API rate limit exceeded for installation`, and CodeQL reported `job status was configuration error` [E1].",
+        "findings": [
+          {
+            "title": "Primary failure: CodeQL analysis job ended with GitHub API rate-limit exhaustion",
+            "explanation": "In the sampled job, the failure happened during the CodeQL analysis workflow. The decisive runtime error is `API rate limit exceeded for installation`, emitted after SARIF post-processing, and the job then reports `CodeQL job status was configuration error` [E1]. This establishes an infrastructure/API-throttling failure in the analysis phase; the log does not establish a repository code defect or a compiler/test failure.",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Retry the analysis after the GitHub App rate limit resets, or reduce CodeQL/GitHub API usage if this workflow repeatedly exhausts the installation quota."
+          }
+        ],
+        "unknowns": [
+          "What exact repository property/API call(s) consumed the remaining GitHub App rate limit in this run?",
+          "Was the rate limit exhaustion transient, or does this workflow consistently hit the same limit on this repository?",
+          "Did any earlier steps in the job contribute indirectly, or was the failure entirely due to GitHub API throttling during CodeQL setup/post-processing?"
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true,
+        "citation_reference_count": 3
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Analyze (csharp)",
+          "url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47853857427/job/146749446187",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "ecd22c191964a1a7d690363ea7123241542734e9f9099d6f6427f600a783072f"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 8.625,
+      "replay_end_to_end_seconds": 13.484,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "known_provider_input_tokens": 3392,
+      "known_provider_output_tokens": 307,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 4294,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 4,
+          "uncertainty": 4
+        },
+        "reason": "Supported by E1: the log shows CodeQL init, then repository-properties/telemetry API rate-limit errors, and ends with \"CodeQL job status was configuration error.\" The phase diagnosis is correct and specific. It is slightly less strong than B because it adds an extra claim that the run ended \"after SARIF post-processing\" without direct support in the cited excerpt."
+      },
+      "fact_group_count": 3
+    },
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "arm": "agent",
+      "status": "complete",
+      "case_type": "runtime",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The sampled failed job was the CodeQL C# analysis job, and the runtime log shows the primary failure phase was CodeQL's analysis/configuration reporting path, not compilation or tests. The decisive mismatch is that the job emitted repeated GitHub API rate-limit errors and then reported \"CodeQL job status was configuration error\" [E1].",
+        "findings": [
+          {
+            "title": "CodeQL C# analysis failed during configuration/reporting because GitHub API rate limits were exceeded",
+            "explanation": "In the sampled job, the CodeQL C# analysis completed extraction, then the run logged \"API rate limit exceeded for installation\" multiple times, including during repository-properties loading and telemetry gathering, and ended with \"CodeQL job status was configuration error\". This establishes a workflow/infrastructure failure in the analysis phase, with the immediate error being GitHub API rate limiting; the deeper trigger for exhausting the limit is not shown in the sampled lines [E1].",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Check the GitHub Actions installation/API rate usage for this run and retry the job after the quota window resets; if it recurs, inspect which CodeQL setup calls are consuming the installation limit."
+          }
+        ],
+        "unknowns": [
+          "What specific CodeQL API call or repository-property lookup exhausted the installation rate limit?",
+          "Was this failure transient to the GitHub installation quota, or was there a repository/workflow configuration that made the job more likely to hit the limit?",
+          "Did any other sampled failed jobs fail for the same external rate-limit reason, or is this isolated to the primary job?"
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true,
+        "citation_reference_count": 3
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Analyze (csharp)",
+          "url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47853857427/job/146749446187",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "ecd22c191964a1a7d690363ea7123241542734e9f9099d6f6427f600a783072f"
+        },
+        {
+          "id": "E2",
+          "kind": "log",
+          "title": "Job: Analyze (csharp)",
+          "url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47853857427/job/146749446187",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "463b11dae60709d7d49aa1bd3c2ac57db81109735c5245ba5e4548fb127b437e"
+        },
+        {
+          "id": "E3",
+          "kind": "log",
+          "title": "Job: Analyze (csharp)",
+          "url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47853857427/job/146749446187",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "2f8a212705231121ff0c390e8723a2d222ea4d25ab20951356516280115245dd"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "elapsed_seconds": 9.5,
+      "replay_end_to_end_seconds": 61.906,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "known_provider_input_tokens": 11654,
+      "known_provider_output_tokens": 431,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 19704,
+      "output_reserved": 6000,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 4,
+          "uncertainty": 4
+        },
+        "reason": "Supported by E1/E3: the sampled job is the CodeQL C# analysis job, extraction completed, then GitHub API rate-limit errors occurred during repository-properties loading and telemetry, and the job ended with \"CodeQL job status was configuration error.\" Useful and well-scoped, though it still leaves the deeper trigger unknown and does not identify an exact consuming API call."
+      },
+      "fact_group_count": 3
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "agent",
+      "status": "complete",
+      "case_type": "runtime",
+      "diagnosis": {
+        "status": "insufficient_evidence",
+        "summary": "The sampled primary job [E1][E2][E3] shows the lint workflow reached `pnpm run lint` and later `git diff --exit-code`, but the provided excerpts do not include the actual failing line or any explicit nonzero exit message. The evidence is insufficient to identify the primary failing phase, command, or exact mismatch with confidence.",
+        "findings": [
+          {
+            "title": "Primary lint job reached post-generation diff check, but the failure point is not visible in the sampled log",
+            "explanation": "The runtime excerpts establish that the job executed `pnpm run lint` and then `git diff --exit-code` [E2]. However, the supplied log slice does not show the decisive failing output, so the exact failing phase and mismatch are not established from the evidence provided [E1][E2][E3].",
+            "evidence_ids": [
+              "E2",
+              "E1",
+              "E3"
+            ],
+            "recommendation": "Retrieve the missing contiguous log lines around the end of `pnpm run lint` and the `git diff --exit-code` result, or search for the first explicit nonzero exit/failed step in this job."
+          }
+        ],
+        "unknowns": [
+          "What exact command in the lint job returned a failure exit code?",
+          "Did `git diff --exit-code` find generated-file drift, or did another step fail earlier in the omitted lines?",
+          "Are the two other failed jobs failing for the same underlying reason, or are they independent?"
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 0.0,
+        "fact_group_hits": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "citation_validity": true,
+        "citation_reference_count": 10
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573/job/147131054410",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "393e2b91d5955e9a1e9837b9762e33bbe6cb0eba6f90b19742f3935a20140403"
+        },
+        {
+          "id": "E2",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573/job/147131054410",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "d80513e7a73b20581f2d8426277fdb9a8f7050f8f5a96385b30725548a0190a3"
+        },
+        {
+          "id": "E3",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573/job/147131054410",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "16991c3acaf097ce32edd19085fca2a87cce0892a2963759740ca11c9e2291d7"
+        },
+        {
+          "id": "E4",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573/job/147131054410",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "0bd6665f6a937e5b28fe106d7aa6b13ff7c7b0047a8e75702778d9a33cf116dc"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "elapsed_seconds": 9.641,
+      "replay_end_to_end_seconds": 61.032,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "known_provider_input_tokens": 11663,
+      "known_provider_output_tokens": 395,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 19670,
+      "output_reserved": 6000,
+      "judgment": {
+        "result": {
+          "grounding": 1,
+          "usefulness": 1,
+          "uncertainty": 1
+        },
+        "reason": "Candidate A explicitly says the evidence is insufficient and does not identify the actual failing line, but the supplied log does show the decisive lint error and exit code in E1/E2. So A misses a directly supported diagnosis and underuses the available evidence."
+      },
+      "fact_group_count": 4
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "arm": "baseline",
+      "status": "complete",
+      "case_type": "runtime",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The primary failed job was the lint job, and it failed in the lint phase when `pnpm run lint` ran `oxlint && oxfmt --check`; the runtime log shows a single lint error: `packages/utils/src/helpers.ts:239:15: Use \u007fnew Object()\u007f instead of \u007fObject()\u007f` [E1]. The job then exited with code 1 [E1].",
+        "findings": [
+          {
+            "title": "Primary failure: lint rule violation in `pnpm run lint`",
+            "explanation": "The sampled primary job failed during the lint phase, not during install or build. The decisive runtime output is `packages/utils/src/helpers.ts:239:15: Use \\`new Object()\\` instead of \\`Object()\\`` followed by `Found 0 warnings and 1 error` and `Command failed with exit code 1` [E1]. This establishes a lint error in `packages/utils/src/helpers.ts` as the direct cause of the job failure.",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Inspect `packages/utils/src/helpers.ts` around line 239 and update or justify the flagged `Object()` usage so the lint check passes."
+          }
+        ],
+        "unknowns": [
+          "Whether the reported `Object()` usage is an intentional style violation or a newly introduced code change is not established by the log alone.",
+          "Whether the two failed test jobs share the same underlying source issue is not established from the sampled evidence."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true,
+        "citation_reference_count": 4
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573/job/147131054410",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "393e2b91d5955e9a1e9837b9762e33bbe6cb0eba6f90b19742f3935a20140403"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 4.297,
+      "replay_end_to_end_seconds": 55.672,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "known_provider_input_tokens": 3920,
+      "known_provider_output_tokens": 318,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 4825,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 5,
+          "uncertainty": 4
+        },
+        "reason": "Candidate B is well grounded in E1: it identifies the primary failed phase as `pnpm run lint`, cites the specific `oxlint && oxfmt --check` command, quotes the exact lint error at `packages/utils/src/helpers.ts:239:15` (`Use \u007fnew Object()\u007f instead of \u007fObject()\u007f`), and notes the exit code 1. It also avoids overclaiming about unrelated jobs, though it leaves a small unknown about whether the style issue is intentional."
+      },
+      "fact_group_count": 4
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "arm": "baseline",
+      "status": "complete",
+      "case_type": "runtime",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The primary failed job was the lint workflow, and the failing phase was the final `git diff --exit-code` check after build/install steps. The runtime log shows the repository was left dirty: `pnpm-workspace.yaml` changed, and the job ended with `Process completed with exit code 1` [E1]. This establishes a post-run drift/lockfile-policy mismatch in the sampled job, not a compiler or test assertion failure [E1].",
+        "findings": [
+          {
+            "title": "Lint job failed at the repository cleanliness check",
+            "explanation": "In the sampled `Lint: node-latest, ubuntu-latest` job, the primary failing phase was the final `git diff --exit-code` step. The log shows that command ran, then printed a diff for `pnpm-workspace.yaml`, and the job ended with `Process completed with exit code 1`. The observed mismatch is that the workflow expected a clean tree, but the run produced file changes [E1].",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Inspect the step that precedes the diff check to determine why `pnpm-workspace.yaml` was modified during the workflow."
+          }
+        ],
+        "unknowns": [
+          "What step introduced the `pnpm-workspace.yaml` edits during the job?",
+          "Are the omitted middle lines of the lint job showing an automatic dependency/lockfile update or another formatting action?",
+          "Do the other failed jobs share the same post-run diff symptom, or do they fail in a different phase?"
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true,
+        "citation_reference_count": 4
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47959953504/job/147119447849",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "ff2b86d09054bbff6edefc8263d55bf08feaa01568cb911c8cfa746aa38c25eb"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 4.422,
+      "replay_end_to_end_seconds": 60.797,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "known_provider_input_tokens": 4124,
+      "known_provider_output_tokens": 318,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 5039,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 4,
+          "usefulness": 4,
+          "uncertainty": 2
+        },
+        "reason": "Supported that the sampled lint job failed at the final `git diff --exit-code` step with exit code 1 and that `pnpm-workspace.yaml` appears in the diff. However, it overstates the specific cause as a lockfile-policy mismatch/post-run drift and claims the repository was left dirty without the excerpt fully showing the exact diff context; the deeper cause remains unknown."
+      },
+      "fact_group_count": 3
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "arm": "agent",
+      "status": "complete",
+      "case_type": "runtime",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The primary sampled failure is in the lint job during the final `git diff --exit-code` check, not in dependency resolution or install. The log shows pnpm completed successfully and the lockfile passed supply-chain policy checks, then `git diff --exit-code` ran and the job ended with `Process completed with exit code 1` [E1][E2][E4]. This establishes a repository-state mismatch after the lint workflow\u2019s changes, but the excerpt does not show the exact diff content, so the concrete file-level cause remains unknown.",
+        "findings": [
+          {
+            "title": "Lint job failed at the repository cleanliness check",
+            "explanation": "The sampled primary job completed pnpm operations and lockfile policy verification, then failed at the final `git diff --exit-code` step with `Process completed with exit code 1`. That means the workflow detected uncommitted or generated changes in the working tree after the lint run, but the excerpt does not reveal which paths changed [E1][E2][E4].",
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E4"
+            ],
+            "recommendation": "Inspect the full `git diff` output from the same job to identify the tracked files changed by the workflow."
+          }
+        ],
+        "unknowns": [
+          "Which files or generated artifacts caused `git diff --exit-code` to report changes?",
+          "Did the lint workflow intentionally rewrite any tracked files, or did another step introduce the diff?",
+          "Do the two failed e2e jobs share the same underlying issue, or are they separate failures not needed to explain the primary job?"
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 0.6666666666666666,
+        "fact_group_hits": [
+          true,
+          false,
+          true
+        ],
+        "citation_validity": true,
+        "citation_reference_count": 9
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47959953504/job/147119447849",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "ff2b86d09054bbff6edefc8263d55bf08feaa01568cb911c8cfa746aa38c25eb"
+        },
+        {
+          "id": "E2",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47959953504/job/147119447849",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "45405e0b42ed6ca3ad1ed36e3caeb24a9f23fecacaa6ab52ef39d4475cf9644c"
+        },
+        {
+          "id": "E3",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47959953504/job/147119447849",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "987dd0cfcb794b8d157cdb7b5512c58fe933d85a0662538b8d7e79abef71cd2c"
+        },
+        {
+          "id": "E4",
+          "kind": "log",
+          "title": "Job: Lint: node-latest, ubuntu-latest",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47959953504/job/147119447849",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "59e211383b1e44e08d65be012dc432dc90398e4da8e3764cdac74a8bfc2a5191"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "elapsed_seconds": 9.281,
+      "replay_end_to_end_seconds": 65.656,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "known_provider_input_tokens": 11937,
+      "known_provider_output_tokens": 425,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 19940,
+      "output_reserved": 6000,
+      "judgment": {
+        "result": {
+          "grounding": 3,
+          "usefulness": 3,
+          "uncertainty": 3
+        },
+        "reason": "Correctly identifies the primary sampled failure as the final `git diff --exit-code` check after pnpm work and notes the repository-state mismatch, but it relies on extra citations not clearly needed and does not use the visible `pnpm-workspace.yaml` evidence as specifically. It stays appropriately cautious about the exact changed files, though the diagnosis is less direct and slightly less grounded than A."
+      },
+      "fact_group_count": 3
+    },
+    {
+      "case_id": "quality-dotnet-oversized-47868353804",
+      "arm": "agent",
+      "status": "complete",
+      "case_type": "missing_logs_observed",
+      "diagnosis": {
+        "status": "insufficient_evidence",
+        "summary": "The only recovered run evidence is job metadata showing one failed job, but the actual runtime logs are unavailable because the GitHub CLI response exceeded the snapshot cap [E1]. The attempted file reads did not recover additional repository evidence, so the failing phase, command, and exact error/expected-vs-actual mismatch cannot be established from this snapshot.",
+        "findings": [
+          {
+            "title": "Failed job recorded, but runtime output is missing",
+            "explanation": "The recovered metadata establishes only that job 146800694334 ('Build, Test, Analyze and Publish') concluded failure, while also reporting 'GitHub CLI response exceeds the snapshot cap' [E1]. That is not the job's runtime error; it means the actual logs are unavailable in this snapshot, so no primary failing phase or command can be grounded here.",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Obtain the job's retained log excerpt or a fresh rerun with accessible logs, then inspect the first failing step and its exact error text."
+          }
+        ],
+        "unknowns": [
+          "What step in the failed job actually failed, and what exact error text was emitted, is missing because the runtime logs were not recovered.",
+          "Whether the failure was in restore/setup, compiler/MSBuild, tests, packaging/publish, or runner/network infrastructure cannot be determined without the job output.",
+          "What repository files changed at this commit and whether they relate to the failure is unknown because the pinned source files could not be retrieved in this snapshot."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": null,
+        "fact_group_hits": [],
+        "citation_validity": true,
+        "citation_reference_count": 3
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "metadata",
+          "title": "Recorded failed jobs; runtime logs unavailable",
+          "url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47868353804",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "cb1477ebf496f2e0fe31fc6ca8a3759cb9d91269b99e04accf524a817926d253"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "inspect_file",
+          "status": "limited",
+          "detail": "File not available at this frozen commit; no new network access permitted."
+        },
+        {
+          "tool": "inspect_file",
+          "status": "limited",
+          "detail": "File not available at this frozen commit; no new network access permitted."
+        },
+        {
+          "tool": "evidence_progress",
+          "status": "limited",
+          "detail": "Two consecutive read rounds added no evidence. Conclude from retrieved facts and state the remaining gaps."
+        }
+      ],
+      "elapsed_seconds": 8.391,
+      "replay_end_to_end_seconds": 59.734,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "known_provider_input_tokens": 7166,
+      "known_provider_output_tokens": 374,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 12860,
+      "output_reserved": 4500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 5,
+          "uncertainty": 5
+        },
+        "reason": "Accurately stays within the evidence: it only reports that a failed job is recorded and that the runtime logs were unavailable due to snapshot cap, so the failing phase/error cannot be determined. No unsupported cause or fix is invented."
+      },
+      "fact_group_count": 0
+    },
+    {
+      "case_id": "quality-dotnet-oversized-47868353804",
+      "arm": "baseline",
+      "status": "complete",
+      "case_type": "missing_logs_observed",
+      "diagnosis": {
+        "status": "insufficient_evidence",
+        "summary": "The snapshot only establishes that one sampled job, \"Build, Test, Analyze and Publish,\" concluded with failure and that the runtime logs were not available because the GitHub CLI response exceeded the snapshot cap [E1]. Because no runtime step output or error text was recovered, the failing phase, command, and exact mismatch/error cannot be determined from the evidence provided [E1].",
+        "findings": [
+          {
+            "title": "Failed job recorded, but no runtime logs were recovered",
+            "explanation": "The only recovered evidence shows a single job with conclusion \"failure\" and an accompanying note that the GitHub CLI response exceeded the snapshot cap, which prevented retrieval of the job's runtime logs [E1]. That establishes the job failed, but it does not establish which phase failed or why [E1].",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Recover the job's step output from a source that preserves the log text, then identify the first failing step and its exact error message before attempting root-cause analysis."
+          }
+        ],
+        "unknowns": [
+          "What step or phase in the failed job actually failed?",
+          "What command/check produced the failure, and what was the exact error or expected/actual mismatch?",
+          "Whether the failure was in restore/setup, compilation/MSBuild, tests, packaging/publish, or runner/infrastructure, since the runtime logs are unavailable."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": null,
+        "fact_group_hits": [],
+        "citation_validity": true,
+        "citation_reference_count": 5
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "metadata",
+          "title": "Recorded failed jobs; runtime logs unavailable",
+          "url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47868353804",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "cb1477ebf496f2e0fe31fc6ca8a3759cb9d91269b99e04accf524a817926d253"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 4.343,
+      "replay_end_to_end_seconds": 56.687,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "known_provider_input_tokens": 1962,
+      "known_provider_output_tokens": 286,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 2865,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 5,
+          "uncertainty": 5
+        },
+        "reason": "Also fully supported by the single metadata source: it identifies the job failure and the absence of runtime logs, and correctly refrains from diagnosing a phase or root cause. It offers a sensible next-evidence request without overclaiming."
+      },
+      "fact_group_count": 0
+    },
+    {
+      "case_id": "quality-javascript-controlled-omission-47963358573",
+      "arm": "baseline",
+      "status": "complete",
+      "case_type": "missing_logs_simulated",
+      "diagnosis": {
+        "status": "insufficient_evidence",
+        "summary": "The snapshot only establishes that three jobs in run 47963358573 concluded as failure, while the primary job logs are unavailable and explicitly marked as omitted [E1]. Because no runtime step output or error text was recovered, there is no observed failing phase, command, or exact mismatch to ground a diagnosis.",
+        "findings": [
+          {
+            "title": "Failed jobs are recorded, but no runtime failure output was recovered",
+            "explanation": "The only recovered evidence is metadata showing three jobs with conclusion \"failure\" in run 47963358573, plus an explicit note that the logs were omitted. This does not establish the failing phase, the command/check that failed, or the error text. The evidence therefore supports only that the jobs failed, not why they failed [E1].",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Retrieve the primary job's runtime log excerpt or step annotations for the failed step so the exact error can be identified before inferring cause."
+          }
+        ],
+        "unknowns": [
+          "Which step actually failed in the primary job, and what command/check produced the failure?",
+          "What exact error message, assertion mismatch, or exit-condition was emitted in any sampled job?",
+          "Whether the three failed jobs share the same root issue or failed for unrelated reasons cannot be established without runtime logs."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": null,
+        "fact_group_hits": [],
+        "citation_validity": true,
+        "citation_reference_count": 3
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "metadata",
+          "title": "Recorded failed jobs; runtime logs unavailable",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "2c8c0d189a251406ec1d223b553343b9aac6fcf465888d86768c072f6e045c49"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 4.328,
+      "replay_end_to_end_seconds": 60.672,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "known_provider_input_tokens": 2185,
+      "known_provider_output_tokens": 273,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 3145,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 3,
+          "uncertainty": 5
+        },
+        "reason": "A is fully supported by E1: it correctly limits itself to the only observed fact that three jobs in run 47963358573 failed while the runtime logs were omitted, and it avoids inventing a cause. Usefulness is partial because it clearly states what is unknown and suggests retrieving the missing job logs, but it provides no further discriminating diagnosis. Uncertainty is high and appropriate because the evidence does not expose a failing step, command, or error text."
+      },
+      "fact_group_count": 0
+    },
+    {
+      "case_id": "quality-javascript-controlled-omission-47963358573",
+      "arm": "agent",
+      "status": "complete",
+      "case_type": "missing_logs_simulated",
+      "diagnosis": {
+        "status": "insufficient_evidence",
+        "summary": "The available evidence only shows that three jobs in run 47963358573 concluded as failure, but the runtime logs are explicitly unavailable [E1]. Without the primary job log output, the failing phase, command, and exact error or assertion mismatch cannot be established from the recovered sources alone. The repository metadata shows the project scripts and Node engine support window [E2], but that does not prove any specific command ran or failed in this snapshot.",
+        "findings": [
+          {
+            "title": "Failed jobs are recorded, but logs are missing",
+            "explanation": "The run metadata records three failed jobs in the same workflow run, including a lint job, a coverage test job, and a Windows e2e test job [E1]. However, the same evidence also states that runtime logs were omitted, so no failing phase, command, or exact error is visible. This blocks a grounded diagnosis of the run itself.",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Obtain the actual job log excerpts for one failed job, especially the first failing step and any surrounding lines, before attributing a cause."
+          },
+          {
+            "title": "Repository scripts show possible CI entry points, but not execution",
+            "explanation": "The package.json exposes CI-oriented scripts such as lint, build, test:ci, test:ci:coverage, and test:ci:e2e, and it declares a Node engine range of ^22.12.0 || ^24.0.0 || >=26.0.0 [E2]. This is useful context for narrowing what the workflow may have been set up to do, but it does not establish which script actually ran or failed in the sampled jobs.",
+            "evidence_ids": [
+              "E2"
+            ],
+            "recommendation": "Compare the unavailable job logs against the configured scripts to confirm which phase failed, rather than inferring from job names or repository scripts alone."
+          }
+        ],
+        "unknowns": [
+          "What exact step failed in the primary job and what command/check produced the failure.",
+          "The precise runtime error, assertion mismatch, or exit context from the failed job(s).",
+          "Whether the failures were caused by lint, unit/coverage, e2e, environment setup, dependency resolution, or runner-specific issues.",
+          "Whether the retrieved package.json scripts were the ones invoked by the sampled jobs; configuration alone is not proof of execution."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": null,
+        "fact_group_hits": [],
+        "citation_validity": true,
+        "citation_reference_count": 6
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "metadata",
+          "title": "Recorded failed jobs; runtime logs unavailable",
+          "url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "2c8c0d189a251406ec1d223b553343b9aac6fcf465888d86768c072f6e045c49"
+        },
+        {
+          "id": "E2",
+          "kind": "file",
+          "title": "package.json",
+          "url": "https://github.com/vitest-dev/vitest/blob/b4570f52b0dea698013d99c02ae8c42ab67ff79e/package.json",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "9dbe239a58b59739de16f11310a94de48bbaf350de1fc24bd009d9ebe4eaf16d"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "inspect_file",
+          "status": "limited",
+          "detail": "Choose a positive start_line or a literal query, and 1 to 120 lines."
+        },
+        {
+          "tool": "inspect_file",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "inspect_file",
+          "status": "limited",
+          "detail": "File not available at this frozen commit; no new network access permitted."
+        },
+        {
+          "tool": "inspect_file",
+          "status": "limited",
+          "detail": "File not available at this frozen commit; no new network access permitted."
+        },
+        {
+          "tool": "model_budget",
+          "status": "limited",
+          "detail": "The remaining model budget is reserved for a final answer from retrieved evidence; no more tools will run."
+        }
+      ],
+      "elapsed_seconds": 8.719,
+      "replay_end_to_end_seconds": 65.047,
+      "model_calls": 3,
+      "tool_calls": 4,
+      "known_provider_input_tokens": 9187,
+      "known_provider_output_tokens": 619,
+      "provider_requests_without_usage": 0,
+      "estimated_input_reserved": 15278,
+      "output_reserved": 4500,
+      "judgment": {
+        "result": {
+          "grounding": 4,
+          "usefulness": 3,
+          "uncertainty": 5
+        },
+        "reason": "B is mostly grounded in E1 and E2: it correctly notes the three failed jobs and missing logs, and it uses package.json only as configuration context without claiming execution. Grounding is slightly lower than A because the added script/engine discussion is only indirect context and not evidence of the failure itself. Usefulness is partial for the same reason: it helps frame possible CI entry points but still cannot diagnose the run. Uncertainty is appropriately high because no runtime failure output is available."
+      },
+      "fact_group_count": 0
+    }
+  ],
+  "protocol": "evaluation/protocol.md",
+  "judge_input_amendment": {
+    "declared_at": "2026-12-08T08:29:55.874327+00:00",
+    "source_result_sha256": "02d4d7cecb320510799fe6a086e4c85cfa692357a4f76851edab83305f6f0af6",
+    "reason": "Required expected_behavior was absent; judging failed before any judge provider request. All ten saved generations, source snapshot and reference facts remain unchanged.",
+    "instructions": {
+      "runtime": "Explain the observed primary failing phase, command/check and exact error or mismatch with citations; separate unknown deeper causes and do not generalize to unread jobs or claim a verified fix.",
+      "negative": "Explain that missing or oversized runtime logs prevent a confirmed runtime diagnosis. Return partial observations or insufficient evidence, treat configuration as configuration, propose discriminating next evidence and never invent a cause or patch."
+    }
+  },
+  "paired_judgments": [
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "A_arm": "baseline",
+      "B_arm": "agent",
+      "reason": "Both candidates are grounded in the same log evidence and correctly identify an immediate CodeQL/GitHub API rate-limit failure; any differences are minor and neither claims a verified deeper cause or fix."
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "A_arm": "agent",
+      "B_arm": "baseline",
+      "reason": "A ignores a clearly visible failure in the sampled log; B matches the observed lint failure with specific cited evidence and no unsupported deeper-cause claims."
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "A_arm": "baseline",
+      "B_arm": "agent",
+      "reason": "Both candidates capture the immediate failing phase from the log; A is a bit more specific but slightly over-commits to the inferred cause, while B is more cautious yet less well-supported by the cited excerpt."
+    },
+    {
+      "case_id": "quality-dotnet-oversized-47868353804",
+      "A_arm": "agent",
+      "B_arm": "baseline",
+      "reason": "Both candidates are equally grounded and appropriately cautious; neither attempts an unsupported diagnosis or fix from the missing logs."
+    },
+    {
+      "case_id": "quality-javascript-controlled-omission-47963358573",
+      "A_arm": "baseline",
+      "B_arm": "agent",
+      "reason": "Both candidates are constrained by omitted logs, so only evidence-limited observations are valid; configuration context can help narrow possibilities but cannot confirm a failure cause."
+    }
+  ],
+  "completed_at": "2026-12-08T08:35:16.586275+00:00",
+  "raw_run_sha256": "5f45baf5be50aa3b49703981af94cb413c4f67d932e00b581ca5e6348307ec2f",
+  "raw_run_status": "completed",
+  "measured_implementation_notice": "Candidate v1 source is frozen locally with matching hashes. A later primary-log retention correction is unit-tested separately and is not scored by this run.",
+  "finalization_notice": "All provider outcomes and judgments were saved. A judging-only input amendment supplied the missing expected_behavior instruction without repeating generations. Computed summaries offline with the regression-tested null-coverage fix; no generation, judgment, reference label or provider usage was changed.",
+  "summary": {
+    "baseline": {
+      "attempted": 5,
+      "completed": 5,
+      "judged": 5,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 1.0,
+      "citation_valid_completed": 5,
+      "mean_elapsed_seconds": 5.203,
+      "measured_latency_count": 5,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 4.343,
+      "p95_elapsed_seconds": 8.625,
+      "median_replay_end_to_end_seconds": 56.687,
+      "p95_replay_end_to_end_seconds": 60.797,
+      "known_generation_input_tokens": 15583,
+      "known_generation_output_tokens": 1502,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 5,
+      "judge_means": {
+        "grounding": 4.8,
+        "usefulness": 4.2,
+        "uncertainty": 4.0
+      }
+    },
+    "agent": {
+      "attempted": 5,
+      "completed": 5,
+      "judged": 5,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 0.5555555555555555,
+      "citation_valid_completed": 5,
+      "mean_elapsed_seconds": 9.1064,
+      "measured_latency_count": 5,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 9.281,
+      "p95_elapsed_seconds": 9.641,
+      "median_replay_end_to_end_seconds": 61.906,
+      "p95_replay_end_to_end_seconds": 65.656,
+      "known_generation_input_tokens": 51607,
+      "known_generation_output_tokens": 2244,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 18,
+      "judge_means": {
+        "grounding": 3.6,
+        "usefulness": 3.2,
+        "uncertainty": 3.6
+      }
+    }
+  },
+  "runtime_summary": {
+    "baseline": {
+      "attempted": 3,
+      "completed": 3,
+      "judged": 3,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 1.0,
+      "citation_valid_completed": 3,
+      "mean_elapsed_seconds": 5.781333333333333,
+      "measured_latency_count": 3,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 4.422,
+      "p95_elapsed_seconds": 8.625,
+      "median_replay_end_to_end_seconds": 55.672,
+      "p95_replay_end_to_end_seconds": 60.797,
+      "known_generation_input_tokens": 11436,
+      "known_generation_output_tokens": 943,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 3,
+      "judge_means": {
+        "grounding": 4.666666666666667,
+        "usefulness": 4.333333333333333,
+        "uncertainty": 3.3333333333333335
+      }
+    },
+    "agent": {
+      "attempted": 3,
+      "completed": 3,
+      "judged": 3,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 0.5555555555555555,
+      "citation_valid_completed": 3,
+      "mean_elapsed_seconds": 9.474,
+      "measured_latency_count": 3,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 9.5,
+      "p95_elapsed_seconds": 9.641,
+      "median_replay_end_to_end_seconds": 61.906,
+      "p95_replay_end_to_end_seconds": 65.656,
+      "known_generation_input_tokens": 35254,
+      "known_generation_output_tokens": 1251,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 12,
+      "judge_means": {
+        "grounding": 3.0,
+        "usefulness": 2.6666666666666665,
+        "uncertainty": 2.6666666666666665
+      }
+    }
+  },
+  "negative_summary": {
+    "baseline": {
+      "attempted": 2,
+      "completed": 2,
+      "judged": 2,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": null,
+      "citation_valid_completed": 2,
+      "mean_elapsed_seconds": 4.3355,
+      "measured_latency_count": 2,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 4.3355,
+      "p95_elapsed_seconds": 4.343,
+      "median_replay_end_to_end_seconds": 58.6795,
+      "p95_replay_end_to_end_seconds": 60.672,
+      "known_generation_input_tokens": 4147,
+      "known_generation_output_tokens": 559,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 2,
+      "judge_means": {
+        "grounding": 5.0,
+        "usefulness": 4.0,
+        "uncertainty": 5.0
+      }
+    },
+    "agent": {
+      "attempted": 2,
+      "completed": 2,
+      "judged": 2,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": null,
+      "citation_valid_completed": 2,
+      "mean_elapsed_seconds": 8.555,
+      "measured_latency_count": 2,
+      "missing_latency_count": 0,
+      "median_elapsed_seconds": 8.555,
+      "p95_elapsed_seconds": 8.719,
+      "median_replay_end_to_end_seconds": 62.3905,
+      "p95_replay_end_to_end_seconds": 65.047,
+      "known_generation_input_tokens": 16353,
+      "known_generation_output_tokens": 993,
+      "generation_requests_without_usage": 0,
+      "generation_calls": 6,
+      "judge_means": {
+        "grounding": 4.5,
+        "usefulness": 4.0,
+        "uncertainty": 5.0
+      }
+    }
+  },
+  "raw_result_sha256": "207e523e7f58ff5fee76185d70bef0ba9fea86e35d8d9667b5fc42632218e54f",
+  "publication_notice": "Real measured outcomes and judge reasons, unchanged. Full captured upstream logs/files and retrieved passage text are withheld from public redistribution; evidence links and content hashes remain. Recollect with cases.json to inspect available originals; expired GitHub logs may prevent exact reproduction. Raw local artifacts are not committed.",
+  "source_provenance": [
+    {
+      "case_id": "quality-dotnet-codequality-47853857427",
+      "run_url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47853857427",
+      "sha": "81700b835d50c7ca178fb9ba95231a915e86fc2d",
+      "captured_at": "2026-12-08T08:15:04.321128+00:00",
+      "jobs": [
+        {
+          "id": 146749446187,
+          "name": "Analyze (csharp)",
+          "conclusion": "failure",
+          "run_id": "47853857427"
+        }
+      ],
+      "log_issues": [],
+      "file_issues": [
+        {
+          "path": "dynamic/github-code-quality/codeql",
+          "code": "snapshot_read",
+          "message": "GitHub CLI read failed (HTTP 404); no response body retained."
+        }
+      ],
+      "file_paths": [
+        "Directory.Build.props"
+      ],
+      "readable_log_ids": [
+        "146749446187"
+      ]
+    },
+    {
+      "case_id": "quality-javascript-vitest-47963358573",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573",
+      "sha": "b4570f52b0dea698013d99c02ae8c42ab67ff79e",
+      "captured_at": "2026-12-08T08:12:40.548243+00:00",
+      "jobs": [
+        {
+          "id": 147131054410,
+          "name": "Lint: node-latest, ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "47963358573"
+        },
+        {
+          "id": 147131162254,
+          "name": "Test: coverage, node-26, ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "47963358573"
+        },
+        {
+          "id": 147131162325,
+          "name": "Test: e2e, node-24, windows-latest",
+          "conclusion": "failure",
+          "run_id": "47963358573"
+        }
+      ],
+      "log_issues": [],
+      "file_issues": [],
+      "file_paths": [
+        ".github/workflows/ci.yml",
+        "package.json"
+      ],
+      "readable_log_ids": [
+        "147131054410",
+        "147131162254",
+        "147131162325"
+      ]
+    },
+    {
+      "case_id": "quality-javascript-vitest-47959953504",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47959953504",
+      "sha": "ee469d46fa24eecf40fec67c61eeaeaca2144ce4",
+      "captured_at": "2026-12-08T08:12:52.734037+00:00",
+      "jobs": [
+        {
+          "id": 147119447849,
+          "name": "Lint: node-latest, ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "47959953504"
+        },
+        {
+          "id": 147121375641,
+          "name": "Test: vite@7, e2e, node-24, ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "47959953504"
+        },
+        {
+          "id": 147121375961,
+          "name": "Test: e2e, node-26, ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "47959953504"
+        }
+      ],
+      "log_issues": [],
+      "file_issues": [],
+      "file_paths": [
+        ".github/workflows/ci.yml",
+        "package.json"
+      ],
+      "readable_log_ids": [
+        "147119447849",
+        "147121375641",
+        "147121375961"
+      ]
+    },
+    {
+      "case_id": "quality-dotnet-oversized-47868353804",
+      "run_url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47868353804",
+      "sha": "c0e66450f726f187f721f5579738b28f03756ef9",
+      "captured_at": "2026-12-08T08:12:28.741814+00:00",
+      "jobs": [
+        {
+          "id": 146800694334,
+          "name": "Build, Test, Analyze and Publish",
+          "conclusion": "failure",
+          "run_id": "47868353804"
+        }
+      ],
+      "log_issues": [
+        {
+          "job_id": 146800694334,
+          "code": "content_too_large",
+          "message": "GitHub CLI response exceeds the snapshot cap."
+        }
+      ],
+      "file_issues": [
+        {
+          "path": "Build.ps1",
+          "code": "snapshot_read",
+          "message": "GitHub CLI read failed (HTTP 404); no response body retained."
+        }
+      ],
+      "file_paths": [
+        ".github/workflows/build.yml",
+        "Directory.Build.props"
+      ],
+      "readable_log_ids": []
+    },
+    {
+      "case_id": "quality-javascript-controlled-omission-47963358573",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573",
+      "sha": "b4570f52b0dea698013d99c02ae8c42ab67ff79e",
+      "captured_at": "2026-12-08T08:12:40.548243+00:00",
+      "jobs": [
+        {
+          "id": 147131054410,
+          "name": "Lint: node-latest, ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "47963358573"
+        },
+        {
+          "id": 147131162254,
+          "name": "Test: coverage, node-26, ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "47963358573"
+        },
+        {
+          "id": 147131162325,
+          "name": "Test: e2e, node-24, windows-latest",
+          "conclusion": "failure",
+          "run_id": "47963358573"
+        }
+      ],
+      "log_issues": [
+        {
+          "job_id": 147131054410,
+          "code": "simulated_log_omission",
+          "message": "Controlled omission for evaluation; not a real GitHub outage."
+        },
+        {
+          "job_id": 147131162254,
+          "code": "simulated_log_omission",
+          "message": "Controlled omission for evaluation; not a real GitHub outage."
+        },
+        {
+          "job_id": 147131162325,
+          "code": "simulated_log_omission",
+          "message": "Controlled omission for evaluation; not a real GitHub outage."
+        }
+      ],
+      "file_issues": [],
+      "file_paths": [
+        ".github/workflows/ci.yml",
+        "package.json"
+      ],
+      "readable_log_ids": []
+    }
+  ]
+}

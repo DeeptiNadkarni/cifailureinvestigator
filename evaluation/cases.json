@@ -1,0 +1,53 @@
+{
+  "label_review": "Assistant checked original GitHub log excerpts before model inference; participant review remains required.",
+  "cases": [
+    {
+      "id": "click-normalization",
+      "run_url": "https://github.com/pallets/click/actions/runs/46977496399",
+      "expected_behavior": "Identify the uppercase suggestion test mismatches, not an infrastructure outage. Separate option and command cases and leave the code-level cause unresolved without pinned source support.",
+      "fact_groups": [
+        ["test_suggestion_with_normalize_func", "normalization"],
+        ["PEEEL"],
+        ["--RIPPE"],
+        ["Did you mean", "suggestion"]
+      ],
+      "files": ["pyproject.toml", "tests/test_normalization.py"]
+    },
+    {
+      "id": "got-http2",
+      "run_url": "https://github.com/sindresorhus/got/actions/runs/38352237855",
+      "expected_behavior": "The source-reviewed full log was too large for the unchanged 512 KB capture cap. Explain the unavailable log and sampled Node.js 22 Ubuntu job; inspect the pinned workflow for npm run test as a configured command, not proof of its runtime failure. Do not invent the excluded log's TLS cause.",
+      "fact_groups": [
+        ["npm run test"],
+        ["Node.js", "Node "],
+        ["22"],
+        ["content_too_large", "too large", "oversized", "snapshot cap", "size limit", "size cap"]
+      ],
+      "files": ["package.json"]
+    },
+    {
+      "id": "serilog-release-tag",
+      "run_url": "https://github.com/serilog/serilog/actions/runs/47611440864",
+      "expected_behavior": "Identify the Build.ps1 planning guard: Serilog.Sinks.Map 2.0.0 exists on nuget.org but its corresponding git tag is missing. Do not call this a failing dotnet unit test or a verified package outage.",
+      "fact_groups": [
+        ["Serilog.Sinks.Map"],
+        ["2.0.0"],
+        ["tag"],
+        ["missing"]
+      ],
+      "files": ["Build.ps1"]
+    },
+    {
+      "id": "commons-lang-javadoc",
+      "run_url": "https://github.com/apache/commons-lang/actions/runs/46306968257",
+      "expected_behavior": "Identify Maven Javadoc generation failing on invalid HTML entities in ToStringStyle.java at line 676 on the sampled Java 8 job; do not infer that compilation or unit tests failed.",
+      "fact_groups": [
+        ["javadoc"],
+        ["invalid entity"],
+        ["ToStringStyle"],
+        ["676"]
+      ],
+      "files": ["pom.xml"]
+    }
+  ]
+}

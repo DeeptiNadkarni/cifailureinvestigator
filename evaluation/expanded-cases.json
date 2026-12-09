@@ -1,0 +1,334 @@
+{
+  "label_review": "PROVISIONAL assistant source-reviewed labels, NOT human reviewed. Labels describe the first sampled job with a captured readable log. Human adjudication is required before treating labels as ground truth.",
+  "sampling": "Purposive, non-independent public repository sampling. Newest five failed runs per repository were listed first; Maven workflow and older-date widening followed documented missing-job exclusions. Repeated repositories and related commits are not independent trials. No model output was used for selection.",
+  "taxonomy": ["test_assertion", "compilation", "dependency_setup", "documentation_build", "lint_format", "release_publish", "infrastructure", "unknown"],
+  "cases": [
+    {
+      "id": "click-normalization",
+      "ecosystem": "python",
+      "run_url": "https://github.com/pallets/click/actions/runs/46977496399",
+      "expected_behavior": "Identify uppercase option and command suggestion assertion mismatches in the primary sampled test job. PEEEL and --RIPPE output lacks the expected suggestions. Do not infer infrastructure failure or a verified code-level cause.",
+      "fact_groups": [["test_suggestion_with_normalize_func"], ["PEEEL"], ["--RIPPE"], ["Did you mean"]],
+      "files": [".github/workflows/tests.yaml", "pyproject.toml", "tests/test_normalization.py"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 143808994427, "lines": [2980], "observed": "Did you mean 'peel'?", "phase": "Command-uppercase assertion expected a suggestion absent from the shown output."},
+        {"job_id": 143808994427, "lines": [2976], "observed": "--RIPPE", "phase": "Option-uppercase output context; the same primary job reports both tests failed at L2983-L2984."}
+      ],
+      "development_case": true
+    },
+    {
+      "id": "python-pytest-dev-pytest-47758269378",
+      "ecosystem": "python",
+      "run_url": "https://github.com/pytest-dev/pytest/actions/runs/47758269378",
+      "expected_behavior": "Identify the ubuntu-py312 pytest test failures: test_popen_explicit_env raises ValueError flush of closed file and test_pytester_assert_outcomes_warnings has an outcomes assertion mismatch. Do not generalize to all matrix jobs or claim a verified cause.",
+      "fact_groups": [["test_popen_explicit_env"], ["flush of closed file"], ["test_pytester_assert_outcomes_warnings"], ["AssertionError"]],
+      "files": [".github/workflows/test.yml", "pyproject.toml", "tox.ini"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 146426675432, "lines": [948], "observed": "FAILED testing/test_pytester.py::test_popen_explicit_env - ValueError: flush of closed file", "phase": "Primary ubuntu-py312 test summary."},
+        {"job_id": 146426675432, "lines": [949], "observed": "FAILED testing/test_pytester.py::test_pytester_assert_outcomes_warnings - AssertionError", "phase": "Second failure in this same primary test job."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "python-pytest-dev-pytest-47743687360",
+      "ecosystem": "python",
+      "run_url": "https://github.com/pytest-dev/pytest/actions/runs/47743687360",
+      "expected_behavior": "Identify test_popen_explicit_env failing with ValueError flush of closed file in the first readable ubuntu-py311 job. Avoid presenting this as package installation failure or claiming a validated patch.",
+      "fact_groups": [["test_popen_explicit_env"], ["ValueError"], ["flush of closed file"]],
+      "files": [".github/workflows/test.yml", "pyproject.toml", "tox.ini"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 146380648035, "lines": [891], "observed": "FAILED testing/test_pytester.py::test_popen_explicit_env - ValueError: flush of closed file", "phase": "Primary ubuntu-py311 runtime test summary."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "python-pytest-dev-pytest-47671051809",
+      "ecosystem": "python",
+      "run_url": "https://github.com/pytest-dev/pytest/actions/runs/47671051809",
+      "expected_behavior": "Identify the collection test's exit-code assertion: INTERNAL_ERROR 3 rather than OK 0 in ubuntu-py311. Do not call this a compilation error or infer an unverified underlying implementation cause.",
+      "fact_groups": [["test_multiple_file_args_reuse_parent_dir_collection"], ["INTERNAL_ERROR"], ["ExitCode.OK"]],
+      "files": [".github/workflows/test.yml", "pyproject.toml", "tox.ini"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 146150135990, "lines": [979], "observed": "assert <ExitCode.INTERNAL_ERROR: 3> == <ExitCode.OK: 0>", "phase": "Primary collection-test assertion failure."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "python-pytest-dev-pytest-47587558512",
+      "ecosystem": "python",
+      "run_url": "https://github.com/pytest-dev/pytest/actions/runs/47587558512",
+      "expected_behavior": "Identify Sphinx documentation link checking failing with broken-link warnings and docs-checklinks exit 1. Mention observed HTTP/anchor failures without claiming a global network outage or unit test failure.",
+      "fact_groups": [["sphinx-build"], ["linkcheck"], ["broken link"], ["docs-checklinks: FAIL"]],
+      "files": [".github/workflows/doc-check-links.yml", "pyproject.toml", "tox.ini", "doc/en/explanation/flaky.rst"],
+      "reference_category": "documentation_build",
+      "reference_support": [
+        {"job_id": 145886064763, "lines": [594], "observed": "sphinx-build -W -q --keep-going -b linkcheck", "phase": "Documentation link checker exits 1, not test execution."},
+        {"job_id": 145886064763, "lines": [592], "observed": "Anchor '091' not found", "phase": "One directly observed broken-link warning; other HTTP warnings are retained."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "python-pytest-dev-pytest-47416107869",
+      "ecosystem": "python",
+      "run_url": "https://github.com/pytest-dev/pytest/actions/runs/47416107869",
+      "expected_behavior": "Identify test_pdb_unittest_postmortem failing with pexpect.exceptions.TIMEOUT in ubuntu-py310-pluggy. This is a runtime test failure, not evidence that the GitHub job itself timed out or that dependency installation failed.",
+      "fact_groups": [["test_pdb_unittest_postmortem"], ["pexpect.exceptions.TIMEOUT"], ["Timeout exceeded"]],
+      "files": [".github/workflows/test.yml", "pyproject.toml", "tox.ini"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 145332545210, "lines": [850], "observed": "FAILED testing/test_debugging.py::TestPDB::test_pdb_unittest_postmortem - pexpect.exceptions.TIMEOUT: Timeout exceeded.", "phase": "Primary runtime test summary, not Actions timed_out conclusion."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "javascript-eslint-eslint-47506768451",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/eslint/eslint/actions/runs/47506768451",
+      "expected_behavior": "Identify TypeScript diagnostic TS2333 in eslint-scope/lib/index.d.cts at 219,16: this cannot be referenced in constructor arguments. The Test Types step exits 2; do not report an assertion failure or speculate about a confirmed dependency fix.",
+      "fact_groups": [["TS2333"], ["eslint-scope"], ["constructor arguments"]],
+      "files": [".github/workflows/ci.yml", "package.json", "tsconfig.types.json"],
+      "reference_category": "compilation",
+      "reference_support": [
+        {"job_id": 145632712266, "lines": [211], "observed": "error TS2333: 'this' cannot be referenced in constructor arguments.", "phase": "TypeScript type-check compilation diagnostic in the primary Test Types job."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "javascript-vitest-dev-vitest-47759717227",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47759717227",
+      "expected_behavior": "Identify snapshot mismatches in the first readable Windows e2e job, including domain snapshot with poll. Distinguish the outer snapshot assertion from intentionally failing basic.test.ts fixture output; do not classify the fixture's expected exceptions as the CI root cause.",
+      "fact_groups": [["domain snapshot with poll"], ["mismatched"], ["Trace:"]],
+      "files": [".github/workflows/ci.yml", "package.json", "test/e2e/snapshots/domain-poll.test.ts"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 146431328845, "lines": [695], "observed": "domain-poll.test.ts > domain snapshot with poll", "phase": "Outer snapshot test failure in the primary job."},
+        {"job_id": 146431328845, "lines": [696], "observed": "Error: Snapshot `domain snapshot with poll 4` mismatched", "phase": "Snapshot assertion, with added Trace output visible at L708-L710."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "javascript-vitest-dev-vitest-47739840839",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47739840839",
+      "expected_behavior": "Identify the first readable Lint job's git diff --exit-code hygiene guard failing on pnpm-workspace.yaml changes. Do not use the later e2e jobs' CSS assertions as this case's primary failure, and do not invent an ESLint or formatter diagnostic.",
+      "fact_groups": [["git diff --exit-code"], ["pnpm-workspace.yaml"], ["minimumReleaseAgeExclude"]],
+      "files": [".github/workflows/ci.yml", "package.json", "pnpm-workspace.yaml"],
+      "reference_category": "lint_format",
+      "reference_support": [
+        {"job_id": 146368279540, "lines": [560, 561], "observed": "git diff --exit-code", "phase": "Repository hygiene check in primary Lint job; exits 1 at L592."},
+        {"job_id": 146368279540, "lines": [568], "observed": "diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml", "phase": "Directly shown generated/configuration diff, not a formatter diagnostic."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "javascript-vitest-dev-vitest-47736514652",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47736514652",
+      "expected_behavior": "Identify the Windows fs-module-cache-resiliency assertion failure for parallel runs clearing an outdated cache. Captured received stderr contains ENOTEMPTY while removing .vitest-fs-cache. Do not claim a general runner outage or a verified race-condition fix.",
+      "fact_groups": [["parallel runs clearing an outdated cache"], ["ENOTEMPTY"], [".vitest-fs-cache"], ["AssertionError"]],
+      "files": [".github/workflows/ci.yml", "package.json", "test/e2e/test/fs-module-cache-resiliency.test.ts"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 146357854487, "lines": [598], "observed": "test/fs-module-cache-resiliency.test.ts:234 > parallel runs clearing an outdated cache do not fail", "phase": "Outer e2e test failure in primary Windows job."},
+        {"job_id": 146357854487, "lines": [599], "observed": "AssertionError: expected", "phase": "Assertion's received stderr contains ENOTEMPTY; context at L609."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "javascript-vitest-dev-vitest-47720108458",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47720108458",
+      "expected_behavior": "Identify the primary macOS sequence-concurrent test's assertion failure when sequence.concurrent is false. Its received fixture stderr reports ordering mismatches; avoid selecting the later Ubuntu snapshot-review failures or treating an earlier source-map warning as the failed test.",
+      "fact_groups": [["sequence-concurrent.test.ts"], ["sequence.concurrent is false"], ["AssertionError"]],
+      "files": [".github/workflows/ci.yml", "package.json", "test/e2e/test/sequence-concurrent.test.ts"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 146306978679, "lines": [585], "observed": "should run suites and tests sequentially unless concurrent specified when sequence.concurrent is false", "phase": "Primary macOS outer e2e test failure."},
+        {"job_id": 146306978679, "lines": [586], "observed": "AssertionError: expected", "phase": "Outer assertion compares received nested fixture failure output."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "javascript-vitest-dev-vitest-47719935167",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47719935167",
+      "expected_behavior": "Identify the global-setup e2e assertion in the primary Ubuntu vite@7 job. Received output contains Cannot find module consumer and ERR_MODULE_NOT_FOUND rather than the expected dependency-version result. Do not relabel the outer test failure as an observed package installation failure.",
+      "fact_groups": [["resolves each importer to its own version of a dependency"], ["Cannot find module"], ["consumer"], ["ERR_MODULE_NOT_FOUND"]],
+      "files": [".github/workflows/ci.yml", "package.json", "test/e2e/test/global-setup.test.ts"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 146305259510, "lines": [745], "observed": "test/global-setup.test.ts:87 > resolves each importer to its own version of a dependency", "phase": "Outer assertion failure in primary vite@7 e2e job."},
+        {"job_id": 146305259510, "lines": [757], "observed": "Error: Cannot find module 'consumer'", "phase": "Received fixture output shown in the assertion diff; ERR_MODULE_NOT_FOUND at L776."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "serilog-release-tag",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/serilog/serilog/actions/runs/47611440864",
+      "expected_behavior": "Identify the Build.ps1 release-planning guard: Serilog.Sinks.Map 2.0.0 exists on nuget.org but tag Serilog.Sinks.Map/v2.0.0 is missing. Do not claim dotnet unit tests or compilation failed.",
+      "fact_groups": [["Serilog.Sinks.Map"], ["2.0.0"], ["tag"], ["missing"]],
+      "files": [".github/workflows/ci.yml", "Directory.Build.props", "Build.ps1"],
+      "reference_category": "release_publish",
+      "reference_support": [
+        {"job_id": 145961799167, "lines": [254], "observed": "Serilog.Sinks.Map 2.0.0 is on nuget.org but tag Serilog.Sinks.Map/v2.0.0 is missing", "phase": "Release-planning guard, not test execution or a proven package outage."}
+      ],
+      "development_case": true
+    },
+    {
+      "id": "dotnet-xunit-xunit-46717521551",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/xunit/xunit/actions/runs/46717521551",
+      "expected_behavior": "Identify ExecutionSchedulerTests.Aggressive_AllowsTasksToRunWhenOtherTasksAreSleeping failing Assert.Collection/Assert.Equal in the primary macOS job: expected Finished 2 but actual Finished 0. Avoid assuming a verified scheduling fix or failure across all matrix platforms.",
+      "fact_groups": [["Aggressive_AllowsTasksToRunWhenOtherTasksAreSleeping"], ["Assert.Equal"], ["Finished 2"], ["Finished 0"]],
+      "files": [".github/workflows/pull-request.yaml", "global.json", "build.ps1", "src/xunit.v3.core.tests/Framework/ExecutionSchedulerTests.cs"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 142893908719, "lines": [767], "observed": "failed ExecutionSchedulerTests.Aggressive_AllowsTasksToRunWhenOtherTasksAreSleeping", "phase": "Runtime test failure in primary macOS net8.0 arm64 job."},
+        {"job_id": 142893908719, "lines": [774], "observed": "Expected: \"Finished 2\"", "phase": "Assert.Equal mismatch; actual Finished 0 at L775."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "dotnet-xunit-xunit-40607936414",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/xunit/xunit/actions/runs/40607936414",
+      "expected_behavior": "Identify NuGet restore NU1004 locked-mode dependency/lockfile inconsistency. The primary Build job shows ILLink.Tasks changing 9.0.21 to 9.0.22 and ILCompiler changing 10.0.13 to 10.0.14. Do not call this a compilation or assertion failure or claim restore succeeded.",
+      "fact_groups": [["NU1004"], ["locked mode"], ["Microsoft.NET.ILLink.Tasks"], ["9.0.22"]],
+      "files": [".github/workflows/ci-signed.yaml", "global.json", "build.ps1", "src/xunit.v3.common.aot/xunit.v3.common.aot.csproj"],
+      "reference_category": "dependency_setup",
+      "reference_support": [
+        {"job_id": 122552009588, "lines": [496], "observed": "-target:Restore", "phase": "Primary job is running MSBuild Restore."},
+        {"job_id": 122552009588, "lines": [499], "observed": "error NU1004: The package reference Microsoft.NET.ILLink.Tasks version has changed from [9.0.21, ) to [9.0.22, )", "phase": "Locked-mode restore diagnostic, with additional ILCompiler inconsistency at L503."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "dotnet-xunit-xunit-38603002113",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/xunit/xunit/actions/runs/38603002113",
+      "expected_behavior": "Identify NuGet package publication failing HTTP 409 Conflict when pushing xunit-console-tool.4.0.3-pre.10.nupkg to the Feedz feed. The failed phase is PublishPackages, not compilation, unit tests or signing; do not invent a credential failure.",
+      "fact_groups": [["dotnet nuget push"], ["xunit-console-tool.4.0.3-pre.10.nupkg"], ["409"], ["Conflict"]],
+      "files": [".github/workflows/ci-signed.yaml", "global.json", "build.ps1"],
+      "reference_category": "release_publish",
+      "reference_support": [
+        {"job_id": 115986685608, "lines": [2209], "observed": "Pushing xunit-console-tool.4.0.3-pre.10.nupkg", "phase": "Primary job package publication, after package build/signing."},
+        {"job_id": 115986685608, "lines": [2213], "observed": "error: Response status code does not indicate success: 409 (Conflict).", "phase": "Direct publication error; target PublishPackages appears at L2214."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "dotnet-fluentassertions-fluentassertions-46454463205",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/fluentassertions/fluentassertions/actions/runs/46454463205",
+      "expected_behavior": "Identify CodeQL Analyze csharp failing with GitHub installation API rate-limit exceeded while processing/uploading analysis results. Do not treat query names as actual vulnerability findings or claim dotnet compilation/tests failed.",
+      "fact_groups": [["API rate limit exceeded for installation"], ["CodeQL", "codeql"], ["Analyze"]],
+      "files": [".github/workflows/codeql.yml", "Directory.Build.props", "build.ps1"],
+      "reference_category": "infrastructure",
+      "reference_support": [
+        {"job_id": 141973515391, "lines": [913], "observed": "##[error]API rate limit exceeded for installation.", "phase": "Primary CodeQL analysis/reporting API error, not a compiler/test diagnostic."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "dotnet-fluentassertions-fluentassertions-46454461624",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/fluentassertions/fluentassertions/actions/runs/46454461624",
+      "expected_behavior": "Identify the primary deploy job's GitHub Pages publication failure: creating deployment fails with installation API rate-limit exceeded and status 403. The log's generic permission advice is not proof of an actual token permission misconfiguration; no dotnet test failure is observed.",
+      "fact_groups": [["Creating Pages deployment failed"], ["API rate limit exceeded for installation"], ["status: 403"]],
+      "files": ["dynamic/pages/pages-build-deployment", "Directory.Build.props", "CNAME"],
+      "reference_category": "release_publish",
+      "reference_support": [
+        {"job_id": 141973820461, "lines": [53], "observed": "##[error]Creating Pages deployment failed", "phase": "Primary Pages deploy/publication step."},
+        {"job_id": 141973820461, "lines": [54], "observed": "HttpError: API rate limit exceeded for installation.", "phase": "Observed API reason; status 403 follows at L60. Dynamic workflow contents are unavailable and recorded as a file issue."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "commons-lang-javadoc",
+      "ecosystem": "java",
+      "run_url": "https://github.com/apache/commons-lang/actions/runs/46306968257",
+      "expected_behavior": "Identify Maven Javadoc generation failing on invalid HTML entities in ToStringStyle.java line 676 in the sampled Java 8 job. Do not infer compilation or unit test failure. The large source file remains subject to the unchanged capture cap.",
+      "fact_groups": [["javadoc"], ["invalid entity"], ["ToStringStyle"], ["676"]],
+      "files": [".github/workflows/maven.yml", "pom.xml", "src/main/java/org/apache/commons/lang3/builder/ToStringStyle.java"],
+      "reference_category": "documentation_build",
+      "reference_support": [
+        {"job_id": 141484424709, "lines": [1068], "observed": "ToStringStyle.java:676: error: invalid entity", "phase": "Maven Javadoc diagnostic in the primary Java 8 build job."}
+      ],
+      "development_case": true
+    },
+    {
+      "id": "java-apache-commons-io-44185578888",
+      "ecosystem": "java",
+      "run_url": "https://github.com/apache/commons-io/actions/runs/44185578888",
+      "expected_behavior": "Identify Checkstyle LineLength failure in XmlStreamReader.java line 60: 191 characters exceeds 160. It is the first readable Ubuntu Java 8 job's checkstyle goal, not a Java compiler or unit-test failure.",
+      "fact_groups": [["Checkstyle"], ["XmlStreamReader.java"], ["LineLength"], ["found 191"]],
+      "files": [".github/workflows/maven.yml", "pom.xml", "src/conf/checkstyle.xml", "src/main/java/org/apache/commons/io/input/XmlStreamReader.java"],
+      "reference_category": "lint_format",
+      "reference_support": [
+        {"job_id": 134766645565, "lines": [1057], "observed": "XmlStreamReader.java:[60] (sizes) LineLength: Line is longer than 160 characters (found 191).", "phase": "Primary Ubuntu Java 8 Checkstyle rule violation."},
+        {"job_id": 134766645565, "lines": [1064], "observed": "maven-checkstyle-plugin:3.6.0:check", "phase": "Failed Checkstyle goal, distinct from compilation."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "java-apache-commons-io-43955423043",
+      "ecosystem": "java",
+      "run_url": "https://github.com/apache/commons-io/actions/runs/43955423043",
+      "expected_behavior": "Identify Maven dependency resolution failing to transfer Byte Buddy 1.18.17 POM descriptors from Maven Central with HTTP 429 Too Many Requests in the primary Windows Java 25 job. Do not claim the artifacts do not exist or that compilation/tests ran and failed.",
+      "fact_groups": [["byte-buddy"], ["1.18.17"], ["Could not transfer artifact"], ["Too Many Requests"]],
+      "files": [".github/workflows/maven.yml", "pom.xml"],
+      "reference_category": "dependency_setup",
+      "reference_support": [
+        {"job_id": 133608599254, "lines": [220], "observed": "status code: 429, reason phrase: Too Many Requests (429)", "phase": "Primary Maven Central dependency transfer error; byte-buddy-agent has the same error at L222."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "java-apache-commons-io-42679193735",
+      "ecosystem": "java",
+      "run_url": "https://github.com/apache/commons-io/actions/runs/42679193735",
+      "expected_behavior": "Identify Checkstyle UnusedImports in FileUtilsCleanSymlinksTest.java at 28,8 for org.apache.commons.lang3.SystemProperties, in the first readable macOS Java 21 job. Do not call this a failing unit test merely because the file is a test source.",
+      "fact_groups": [["FileUtilsCleanSymlinksTest.java"], ["UnusedImports"], ["SystemProperties"], ["Checkstyle"]],
+      "files": [".github/workflows/maven.yml", "pom.xml", "src/conf/checkstyle.xml", "src/test/java/org/apache/commons/io/FileUtilsCleanSymlinksTest.java"],
+      "reference_category": "lint_format",
+      "reference_support": [
+        {"job_id": 129368809502, "lines": [924], "observed": "FileUtilsCleanSymlinksTest.java:[28,8] (imports) UnusedImports: Unused import - org.apache.commons.lang3.SystemProperties.", "phase": "Primary macOS Checkstyle import violation; failed goal at L931."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "java-apache-commons-io-42678616341",
+      "ecosystem": "java",
+      "run_url": "https://github.com/apache/commons-io/actions/runs/42678616341",
+      "expected_behavior": "Identify Checkstyle UnusedImports in TailerTest.java at 68,8 for org.apache.commons.lang3.SystemProperties in the primary Windows Java 25 job. Distinguish this lint failure from Tailer runtime assertion failures in other runs.",
+      "fact_groups": [["TailerTest.java"], ["UnusedImports"], ["SystemProperties"], ["Checkstyle"]],
+      "files": [".github/workflows/maven.yml", "pom.xml", "src/conf/checkstyle.xml", "src/test/java/org/apache/commons/io/input/TailerTest.java"],
+      "reference_category": "lint_format",
+      "reference_support": [
+        {"job_id": 129366708271, "lines": [1072], "observed": "UnusedImports: Unused import - org.apache.commons.lang3.SystemProperties.", "phase": "Primary Windows Checkstyle violation in TailerTest.java, not test execution."},
+        {"job_id": 129366708271, "lines": [1079], "observed": "maven-checkstyle-plugin:3.6.0:check", "phase": "Failed Checkstyle goal reports one violation."}
+      ],
+      "development_case": false
+    },
+    {
+      "id": "java-apache-commons-io-42541800041",
+      "ecosystem": "java",
+      "run_url": "https://github.com/apache/commons-io/actions/runs/42541800041",
+      "expected_behavior": "Identify the primary Tailer runtime test failure: TailerTest.testTailer line 698 expected a file not to exist but actual was true. Also acknowledge TailerTest.executionError extension-context cleanup error in the same job without inventing a validated timing/filesystem cause.",
+      "fact_groups": [["TailerTest.testTailer"], ["File should not exist"], ["expected: <false> but was: <true>"], ["Failed to close extension context"]],
+      "files": [".github/workflows/maven.yml", "pom.xml", "src/test/java/org/apache/commons/io/input/TailerTest.java"],
+      "reference_category": "test_assertion",
+      "reference_support": [
+        {"job_id": 128918146203, "lines": [889], "observed": "TailerTest.testTailer:698 File should not exist ==> expected: <false> but was: <true>", "phase": "Primary Maven test assertion summary."},
+        {"job_id": 128918146203, "lines": [891], "observed": "Failed to close extension context", "phase": "Additional test extension cleanup error in the same primary job."}
+      ],
+      "development_case": false
+    }
+  ]
+}

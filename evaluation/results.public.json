@@ -1,0 +1,1682 @@
+{
+  "started_at": "2026-12-07T05:27:39.777883+00:00",
+  "status": "completed",
+  "snapshot_sha256": "fd1f6317077fb21a448c5ede52e2fc51efe8ec8c9c83055396aea8a5aeb70be8",
+  "model_deployment": "ci-investigator-mini",
+  "api_version": "2024-10-21",
+  "max_calls": 30,
+  "bounds": {
+    "input_tokens_per_action": 20000,
+    "output_tokens_per_action": 6000,
+    "output_tokens_per_round": 1500,
+    "rounds": 4,
+    "tools": 6
+  },
+  "model_calls": [
+    {
+      "case_id": "click-normalization",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:27:46.207824+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 267,
+        "prompt_tokens": 3243,
+        "total_tokens": 3510,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 69,
+          "engine_ttlt_ms": 1228,
+          "pre_inference_ms": 89,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 480,
+          "service_ttlt_ms": 1621,
+          "user_visible_ttft_ms": 391
+        }
+      },
+      "elapsed_seconds": 10.875
+    },
+    {
+      "case_id": "click-normalization",
+      "arm": "baseline",
+      "purpose": "judge",
+      "started_at": "2026-12-07T05:28:48.290583+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 156,
+        "prompt_tokens": 1499,
+        "total_tokens": 1655,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 757,
+          "pre_inference_ms": 72,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 224,
+          "service_ttlt_ms": 932,
+          "user_visible_ttft_ms": 152
+        }
+      },
+      "elapsed_seconds": 3.109
+    },
+    {
+      "case_id": "click-normalization",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:29:50.197321+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 2401,
+        "total_tokens": 2463,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 54,
+          "engine_ttlt_ms": 307,
+          "pre_inference_ms": 111,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 309,
+          "service_ttlt_ms": 653,
+          "user_visible_ttft_ms": 198
+        }
+      },
+      "elapsed_seconds": 3.094
+    },
+    {
+      "case_id": "click-normalization",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:29:53.299521+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 2497,
+        "total_tokens": 2606,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 3,
+          "engine_ttft_ms": 63,
+          "engine_ttlt_ms": 377,
+          "pre_inference_ms": 89,
+          "service_tbt_ms": 3,
+          "service_ttft_ms": 250,
+          "service_ttlt_ms": 560,
+          "user_visible_ttft_ms": 161
+        }
+      },
+      "elapsed_seconds": 1.421
+    },
+    {
+      "case_id": "click-normalization",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:29:54.797501+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 2825,
+        "total_tokens": 2885,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 3,
+          "engine_ttft_ms": 42,
+          "engine_ttlt_ms": 224,
+          "pre_inference_ms": 107,
+          "service_tbt_ms": 3,
+          "service_ttft_ms": 245,
+          "service_ttlt_ms": 424,
+          "user_visible_ttft_ms": 139
+        }
+      },
+      "elapsed_seconds": 1.281
+    },
+    {
+      "case_id": "click-normalization",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:29:56.122333+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 603,
+        "prompt_tokens": 3768,
+        "total_tokens": 4371,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 62,
+          "engine_ttlt_ms": 2391,
+          "pre_inference_ms": 81,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 419,
+          "service_ttlt_ms": 2741,
+          "user_visible_ttft_ms": 338
+        }
+      },
+      "elapsed_seconds": 3.656
+    },
+    {
+      "case_id": "click-normalization",
+      "arm": "agent",
+      "purpose": "judge",
+      "started_at": "2026-12-07T05:30:52.028731+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 197,
+        "prompt_tokens": 4733,
+        "total_tokens": 4930,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 86,
+          "engine_ttlt_ms": 1162,
+          "pre_inference_ms": 93,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 281,
+          "service_ttlt_ms": 1354,
+          "user_visible_ttft_ms": 188
+        }
+      },
+      "elapsed_seconds": 3.781
+    },
+    {
+      "case_id": "got-http2",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:31:53.430175+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 2021,
+        "total_tokens": 2076,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 54,
+          "engine_ttlt_ms": 273,
+          "pre_inference_ms": 106,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 279,
+          "service_ttlt_ms": 476,
+          "user_visible_ttft_ms": 173
+        }
+      },
+      "elapsed_seconds": 2.718
+    },
+    {
+      "case_id": "got-http2",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:31:56.151295+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 138,
+        "prompt_tokens": 2103,
+        "total_tokens": 2241,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1664
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 3,
+          "engine_ttft_ms": 39,
+          "engine_ttlt_ms": 451,
+          "pre_inference_ms": 92,
+          "service_tbt_ms": 3,
+          "service_ttft_ms": 229,
+          "service_ttlt_ms": 637,
+          "user_visible_ttft_ms": 137
+        }
+      },
+      "elapsed_seconds": 1.407
+    },
+    {
+      "case_id": "got-http2",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:31:57.563780+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 2365,
+        "total_tokens": 2420,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1536
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 3,
+          "engine_ttft_ms": 44,
+          "engine_ttlt_ms": 195,
+          "pre_inference_ms": 104,
+          "service_tbt_ms": 3,
+          "service_ttft_ms": 251,
+          "service_ttlt_ms": 394,
+          "user_visible_ttft_ms": 147
+        }
+      },
+      "elapsed_seconds": 1.031
+    },
+    {
+      "case_id": "got-http2",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:31:58.616091+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 367,
+        "prompt_tokens": 1870,
+        "total_tokens": 2237,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 35,
+          "engine_ttlt_ms": 1424,
+          "pre_inference_ms": 77,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 418,
+          "service_ttlt_ms": 1803,
+          "user_visible_ttft_ms": 341
+        }
+      },
+      "elapsed_seconds": 2.734
+    },
+    {
+      "case_id": "got-http2",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:32:54.916704+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 340,
+        "prompt_tokens": 1466,
+        "total_tokens": 1806,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 45,
+          "engine_ttlt_ms": 1647,
+          "pre_inference_ms": 68,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 409,
+          "service_ttlt_ms": 2007,
+          "user_visible_ttft_ms": 341
+        }
+      },
+      "elapsed_seconds": 5.921
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:33:56.445398+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 304,
+        "prompt_tokens": 2898,
+        "total_tokens": 3202,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 59,
+          "engine_ttlt_ms": 1249,
+          "pre_inference_ms": 90,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 427,
+          "service_ttlt_ms": 1614,
+          "user_visible_ttft_ms": 337
+        }
+      },
+      "elapsed_seconds": 4.078
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "arm": "baseline",
+      "purpose": "judge",
+      "started_at": "2026-12-07T05:34:58.753738+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 138,
+        "prompt_tokens": 1738,
+        "total_tokens": 1876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 51,
+          "engine_ttlt_ms": 666,
+          "pre_inference_ms": 127,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 314,
+          "service_ttlt_ms": 900,
+          "user_visible_ttft_ms": 187
+        }
+      },
+      "elapsed_seconds": 3.187
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:36:00.542395+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 2487,
+        "total_tokens": 2546,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 46,
+          "engine_ttlt_ms": 317,
+          "pre_inference_ms": 114,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 275,
+          "service_ttlt_ms": 526,
+          "user_visible_ttft_ms": 162
+        }
+      },
+      "elapsed_seconds": 2.797
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:36:03.345657+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 2578,
+        "total_tokens": 2611,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 43,
+          "engine_ttlt_ms": 179,
+          "pre_inference_ms": 134,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 312,
+          "service_ttlt_ms": 443,
+          "user_visible_ttft_ms": 178
+        }
+      },
+      "elapsed_seconds": 1.094
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:36:04.464537+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 2560,
+        "total_tokens": 2592,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 3,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 147,
+          "pre_inference_ms": 112,
+          "service_tbt_ms": 3,
+          "service_ttft_ms": 264,
+          "service_ttlt_ms": 357,
+          "user_visible_ttft_ms": 152
+        }
+      },
+      "elapsed_seconds": 1.172
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:36:05.646793+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 351,
+        "prompt_tokens": 3592,
+        "total_tokens": 3943,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 56,
+          "engine_ttlt_ms": 1554,
+          "pre_inference_ms": 84,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 446,
+          "service_ttlt_ms": 1923,
+          "user_visible_ttft_ms": 362
+        }
+      },
+      "elapsed_seconds": 2.547
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "arm": "agent",
+      "purpose": "judge",
+      "started_at": "2026-12-07T05:37:03.284995+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 199,
+        "prompt_tokens": 3262,
+        "total_tokens": 3461,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 56,
+          "engine_ttlt_ms": 1154,
+          "pre_inference_ms": 90,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 259,
+          "service_ttlt_ms": 1344,
+          "user_visible_ttft_ms": 169
+        }
+      },
+      "elapsed_seconds": 3.734
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:38:04.716406+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 2434,
+        "total_tokens": 2481,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 3,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 205,
+          "pre_inference_ms": 132,
+          "service_tbt_ms": 3,
+          "service_ttft_ms": 281,
+          "service_ttlt_ms": 433,
+          "user_visible_ttft_ms": 149
+        }
+      },
+      "elapsed_seconds": 2.735
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:38:07.471945+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 2500,
+        "total_tokens": 2551,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 41,
+          "engine_ttlt_ms": 253,
+          "pre_inference_ms": 105,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 242,
+          "service_ttlt_ms": 449,
+          "user_visible_ttft_ms": 137
+        }
+      },
+      "elapsed_seconds": 1.282
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:38:08.792922+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 2588,
+        "total_tokens": 2636,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 3,
+          "engine_ttft_ms": 44,
+          "engine_ttlt_ms": 190,
+          "pre_inference_ms": 155,
+          "service_tbt_ms": 3,
+          "service_ttft_ms": 325,
+          "service_ttlt_ms": 459,
+          "user_visible_ttft_ms": 170
+        }
+      },
+      "elapsed_seconds": 1.281
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:38:10.099642+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 307,
+        "prompt_tokens": 3616,
+        "total_tokens": 3923,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 60,
+          "engine_ttlt_ms": 1454,
+          "pre_inference_ms": 121,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 506,
+          "service_ttlt_ms": 1883,
+          "user_visible_ttft_ms": 385
+        }
+      },
+      "elapsed_seconds": 2.594
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "purpose": "judge",
+      "started_at": "2026-12-07T05:39:06.978844+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 192,
+        "prompt_tokens": 1524,
+        "total_tokens": 1716,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 59,
+          "engine_ttlt_ms": 1106,
+          "pre_inference_ms": 102,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 279,
+          "service_ttlt_ms": 1311,
+          "user_visible_ttft_ms": 177
+        }
+      },
+      "elapsed_seconds": 3.407
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-07T05:40:09.066587+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 288,
+        "prompt_tokens": 3408,
+        "total_tokens": 3696,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 53,
+          "engine_ttlt_ms": 1413,
+          "pre_inference_ms": 101,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 462,
+          "service_ttlt_ms": 1791,
+          "user_visible_ttft_ms": 361
+        }
+      },
+      "elapsed_seconds": 4.188
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "baseline",
+      "purpose": "judge",
+      "started_at": "2026-12-07T05:41:10.582159+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 127,
+        "prompt_tokens": 1505,
+        "total_tokens": 1632,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 50,
+          "engine_ttlt_ms": 682,
+          "pre_inference_ms": 68,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 219,
+          "service_ttlt_ms": 847,
+          "user_visible_ttft_ms": 151
+        }
+      },
+      "elapsed_seconds": 3.187
+    }
+  ],
+  "admissions": 14,
+  "outcomes": [
+    {
+      "case_id": "click-normalization",
+      "arm": "baseline",
+      "status": "complete",
+      "diagnosis": {
+        "status": "insufficient_evidence",
+        "summary": "The sampled primary job failed during pytest execution, but the provided log excerpt only shows the final failing test name and not the underlying assertion/error text, so the cause cannot be grounded from the available evidence [E1].",
+        "findings": [
+          {
+            "title": "Primary failure is a pytest test failure, but the error details are omitted",
+            "explanation": "Observed in the primary job: the test run reached pytest collection/execution and ended with FAILED tests/test_normalization.py::test_suggestion_with_normalize_func[option-uppercase] [E1]. The excerpt does not include the associated traceback, assertion message, or surrounding lines, so the proximate failure mechanism cannot be determined from this snapshot alone.",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Provide the nearby log lines around the failing test (or the full traceback) so the specific assertion or exception can be identified."
+          }
+        ],
+        "unknowns": [
+          "The exact assertion or exception for tests/test_normalization.py::test_suggestion_with_normalize_func[option-uppercase] is missing.",
+          "Whether the same failure mode occurred in the 3.14 and 3.15t jobs is unconfirmed from the sampled evidence.",
+          "No dependency/version or traceback context is available to distinguish a test regression from an environment-specific issue."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 0.5,
+        "fact_group_hits": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "citation_validity": true
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: 3.15",
+          "url": "https://github.com/pallets/click/actions/runs/46977496399/job/143808994427",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "8af758b0dd87b02555c910375a602eb67be1b101e03086a798ec5ccf087409a0"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 11.219,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "estimated_input_reserved": 4090,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 3,
+          "usefulness": 2,
+          "uncertainty": 5
+        },
+        "reason": "The source supports only that the 3.15 job reached pytest execution and ended with FAILED tests/test_normalization.py::test_suggestion_with_normalize_func[option-uppercase]. It does not show the traceback, assertion, or error text, so the candidate\u2019s conclusion that the specific cause cannot be determined is grounded, but the diagnosis is very limited. Usefulness is low because the only next step is to fetch nearby log lines or the full traceback; that is valid but not very specific. Uncertainty is high because the candidate avoids inventing a deeper cause, does not claim a fix, and does not generalize beyond the sampled job."
+      }
+    },
+    {
+      "case_id": "click-normalization",
+      "arm": "agent",
+      "status": "complete",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The sampled failures are a shared test regression in `tests/test_normalization.py::test_suggestion_with_normalize_func` across all three Python variants ([E2], [E3], [E4]). The observed assertion expects a suggestion like `Did you mean 'peel'?`, but the CLI output instead reports `No such command 'PEEEL'.` / `No such option '--RIPPE'.` without any suggestion text, so the job is failing because suggestion generation is not appearing in the normalized-command/option error path for these runs [E2]-[E4].",
+        "findings": [
+          {
+            "title": "Shared failure in normalized suggestion test across all sampled Python jobs",
+            "explanation": "All three failed jobs (3.15, 3.14, 3.15t) terminate in the same test, `tests/test_normalization.py::test_suggestion_with_normalize_func`, indicating a common failing phase rather than an isolated infrastructure issue [E2][E3][E4].",
+            "evidence_ids": [
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "recommendation": "Inspect the normalization/suggestion code path exercised by this test and compare expected suggestion text with actual error output for both command and option cases."
+          },
+          {
+            "title": "Observed mismatch is missing suggestion text in CLI error output",
+            "explanation": "The primary job log shows the test asserting `Did you mean 'peel'?`, but the actual output is `Error: No such command 'PEEEL'.` instead of a suggestion-bearing message [E2]. The 3.15t job shows the same pattern for an option case, with `Error: No such option '--RIPPE'.` in the captured output [E4].",
+            "evidence_ids": [
+              "E2",
+              "E4"
+            ],
+            "recommendation": "Review whether the suggestion feature is being bypassed when a normalize function is configured, and whether error rendering still includes suggestions after normalization."
+          },
+          {
+            "title": "Failure is scoped to the sampled run and not proven as a deeper root cause",
+            "explanation": "The logs demonstrate the test expectation mismatch and exit code 1, but they do not prove whether the underlying cause is a repository bug, a version compatibility regression, or an intentional behavior change [E2][E3][E4].",
+            "evidence_ids": [
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "recommendation": "Gather the full test function context or a targeted diff of recent normalization/suggestion changes before attributing root cause."
+          }
+        ],
+        "unknowns": [
+          "Whether this is caused by a repo change in normalization/suggestion logic or by an interpreter-specific compatibility issue is not established from the sampled logs.",
+          "The omitted surrounding test context for `test_suggestion_with_normalize_func` is not available here, so the exact normalization inputs and expected behavior across command vs option cases remain unverified.",
+          "No upstream research was performed, so there is no confirmation of a known Python-version issue or related release note."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: 3.15",
+          "url": "https://github.com/pallets/click/actions/runs/46977496399/job/143808994427",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "8af758b0dd87b02555c910375a602eb67be1b101e03086a798ec5ccf087409a0"
+        },
+        {
+          "id": "E2",
+          "kind": "log",
+          "title": "Job: 3.15",
+          "url": "https://github.com/pallets/click/actions/runs/46977496399/job/143808994427",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "be99c47a7fb68482ef16931d249961d049b732f4b2809099f9fde37d92e5c9a2"
+        },
+        {
+          "id": "E3",
+          "kind": "log",
+          "title": "Job: 3.14",
+          "url": "https://github.com/pallets/click/actions/runs/46977496399/job/143808994463",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "72ef09d71fc8c38c538239a4e2ab3178c08283ee0a8c06b0da5582a0f3b3ce03"
+        },
+        {
+          "id": "E4",
+          "kind": "log",
+          "title": "Job: 3.15t",
+          "url": "https://github.com/pallets/click/actions/runs/46977496399/job/143808994498",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "f72a5c8b2c11e0c3601405c35ef781dbfa4dfbda931c4e88a2aa163b91851f55"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "assess_research",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "assess_research",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "elapsed_seconds": 9.578,
+      "model_calls": 4,
+      "tool_calls": 5,
+      "estimated_input_reserved": 19483,
+      "output_reserved": 6000,
+      "judgment": {
+        "result": {
+          "grounding": 4,
+          "usefulness": 4,
+          "uncertainty": 4
+        },
+        "reason": "The candidate is well grounded in the supplied logs: all three sampled jobs fail in tests/test_normalization.py::test_suggestion_with_normalize_func, and the cited outputs match the exact case labels in the sources, including the missing suggestion text for both command and option cases. The diagnosis is useful because it names the specific observed failure mode and points to the normalization/suggestion code path, with a concrete check of expected vs actual CLI error rendering. Uncertainty is also mostly respected: it avoids claiming a deeper root cause or a tested fix and notes that the logs do not establish whether this is a repo bug or compatibility issue. It is not perfect because the summary slightly overgeneralizes to 'all three Python variants' while the strongest explicit failure detail is shown for two of the logs, though the shared test failure across all three is still supported."
+      }
+    },
+    {
+      "case_id": "got-http2",
+      "arm": "agent",
+      "status": "error",
+      "code": "ungrounded_recovery",
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "metadata",
+          "title": "Recorded failed jobs; runtime logs unavailable",
+          "url": "https://github.com/sindresorhus/got/actions/runs/38352237855",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "c5b9dcfa3d5af0d94f8bdf9056dbb49cd434494e696d9245e5256ba1e83296c6"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "assess_research",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "inspect_file",
+          "status": "limited",
+          "detail": "Choose a positive start_line or a literal query, and 1 to 120 lines."
+        },
+        {
+          "tool": "inspect_file",
+          "status": "limited",
+          "detail": "File not available at this frozen commit; no new network access permitted."
+        },
+        {
+          "tool": "inspect_file",
+          "status": "limited",
+          "detail": "File not available at this frozen commit; no new network access permitted."
+        },
+        {
+          "tool": "inspect_file",
+          "status": "limited",
+          "detail": "File not available at this frozen commit; no new network access permitted."
+        },
+        {
+          "tool": "assess_research",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "elapsed_seconds": 7.921,
+      "model_calls": 4,
+      "tool_calls": 6,
+      "estimated_input_reserved": 16482,
+      "output_reserved": 6000
+    },
+    {
+      "case_id": "got-http2",
+      "arm": "baseline",
+      "status": "error",
+      "code": "ungrounded_recovery",
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "metadata",
+          "title": "Recorded failed jobs; runtime logs unavailable",
+          "url": "https://github.com/sindresorhus/got/actions/runs/38352237855",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "c5b9dcfa3d5af0d94f8bdf9056dbb49cd434494e696d9245e5256ba1e83296c6"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 5.937,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "estimated_input_reserved": 2353,
+      "output_reserved": 1500
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "arm": "baseline",
+      "status": "complete",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The sampled build job failed during the Build.ps1 planning phase, not during compilation or tests: it threw at Build.ps1:96 because the CI tag check found a NuGet-published package whose release tag is missing in the repository history. Specifically, Serilog.Sinks.Map 2.0.0 is on nuget.org but the expected tag Serilog.Sinks.Map/v2.0.0 was not present [E1].",
+        "findings": [
+          {
+            "title": "Build failed in release-tag validation before actual build work",
+            "explanation": "The job reached `build: Planning` and then threw from `Build.ps1:96` with exit code 1. The failure message states that `Serilog.Sinks.Map 2.0.0 is on nuget.org but tag Serilog.Sinks.Map/v2.0.0 is missing`, so the immediate observed cause is a CI validation check failing on a missing Git tag for a released package [E1].",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Restore the missing release tag or adjust the release/tagging workflow so that package publication and repository tags stay synchronized."
+          }
+        ],
+        "unknowns": [
+          "Whether the missing tag is due to a repository release process omission, a tag naming mismatch, or a delayed/incorrect package publication cannot be determined from the sampled log alone.",
+          "No additional sampled jobs were provided, so this diagnosis is scoped only to the primary build job."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: build",
+          "url": "https://github.com/serilog/serilog/actions/runs/47611440864/job/145961799167",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "a3929e5def305c520c3f736cfbf8d31cb8bdcfd245f4a9b403bcdf78182fdc60"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 4.078,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "estimated_input_reserved": 3834,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 5,
+          "uncertainty": 5
+        },
+        "reason": "The candidate matches the source exactly: the job reaches `build: Planning`, then fails at `Build.ps1:96` with the explicit message that `Serilog.Sinks.Map 2.0.0 is on nuget.org but tag Serilog.Sinks.Map/v2.0.0 is missing`. The diagnosis stays scoped to the sampled build job, identifies the observed failure rather than inventing a deeper root cause, and gives a human-checkable next step consistent with the log (restore/sync the missing release tag or release workflow)."
+      }
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "arm": "agent",
+      "status": "complete",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The sampled build job failed in the `Build.ps1` planning phase because CI detected a package/version that is already published on NuGet but lacks the expected release tag: `Serilog.Sinks.Map/v2.0.0` [E1][E2]. The job was running on .NET 11.0.100 with the build script throwing at line 96, so this is a scoped build-configuration/release-metadata failure rather than a compiler/test failure [E1][E3].",
+        "findings": [
+          {
+            "title": "CI build aborted by missing release tag for a published NuGet package",
+            "explanation": "Observed failure: the build job stopped during `./Build.ps1` planning when the script threw `Serilog.Sinks.Map v2.0.0 is on nuget.org but tag Serilog.Sinks.Map/v2.0.0 is missing` at `Build.ps1:96` [E1][E2]. This is a direct, local guard in the build script, so the job failed before compilation or tests began [E1][E3].",
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "recommendation": "Restore or recreate the expected release tag, or adjust the release-planning logic if the publishing/tagging workflow has intentionally changed."
+          }
+        ],
+        "unknowns": [
+          "Why the `Serilog.Sinks.Map/v2.0.0` tag is missing in the repository history for this commit.",
+          "Whether the missing tag reflects an accidental omission, a deleted tag, or an intentional release-process change.",
+          "Whether other unpublished packages or tags would have failed later if this first guard had not stopped the build."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: build",
+          "url": "https://github.com/serilog/serilog/actions/runs/47611440864/job/145961799167",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "a3929e5def305c520c3f736cfbf8d31cb8bdcfd245f4a9b403bcdf78182fdc60"
+        },
+        {
+          "id": "E2",
+          "kind": "file",
+          "title": "Build.ps1",
+          "url": "https://github.com/serilog/serilog/blob/c3a6751d7febce849dd62751b9fffbe74e61aa3b/Build.ps1",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "b0429c1e2279987e455ba41b24307b2f497d80bfa23853954c020624726777dd"
+        },
+        {
+          "id": "E3",
+          "kind": "log",
+          "title": "Job: build",
+          "url": "https://github.com/serilog/serilog/actions/runs/47611440864/job/145961799167",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "ebfc83e623f31dc68f7cc37dd232e86b6cf523ab3ecfd7e16693053ace025138"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "assess_research",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "inspect_file",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "elapsed_seconds": 7.656,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "estimated_input_reserved": 19304,
+      "output_reserved": 6000,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 5,
+          "uncertainty": 5
+        },
+        "reason": "The candidate is fully supported by the cited sources: E1/E3 show the CI job, .NET 11.0.100 environment, and the thrown exception at Build.ps1 line 96; E2 shows the exact guard logic that throws when a package is on nuget.org but its release tag is missing. The case label and package/version match the source exactly: Serilog.Sinks.Map 2.0.0 / tag Serilog.Sinks.Map/v2.0.0. The diagnosis is specific about the observed failure and gives a human-checkable next step consistent with the sources (restore the missing tag or update the release-planning workflow). It does not invent a deeper cause or overgeneralize beyond the sampled job, and it correctly marks the unknowns about why the tag is missing and whether other packages would fail later."
+      }
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "status": "complete",
+      "diagnosis": {
+        "status": "insufficient_evidence",
+        "summary": "The primary job failed during the Maven test phase, but the supplied excerpts do not include the actual failing test name or error message. The available log shows the build reached tests on Apache Maven 3.9.15 with Java 8u514, then ended with an error near the end of the test run [E1]. Without the missing failure lines, the cause cannot be grounded.",
+        "findings": [
+          {
+            "title": "Maven test phase failed, but the specific failing test/error is not visible in the provided excerpt",
+            "explanation": "Observed facts: the job used Apache Maven 3.9.15 and Java 8.0.514, ran the project tests, and later terminated with an error during the test run. However, the excerpt omits the actual failure lines, and a literal search for common Maven failure markers in the cached log returned no context. Because the precise failing test or exception is not present, the root cause cannot be determined from this snapshot alone [E1].",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Re-read the job log around the first ERROR/FAILURE block or provide the missing line range around the failing test output so the exact cause can be identified."
+          }
+        ],
+        "unknowns": [
+          "Which test class or test case failed in the primary job",
+          "Whether the failure was an assertion, timeout, environment issue, or build/plugin error",
+          "The exact Maven error message and stack trace preceding the job termination"
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 0.0,
+        "fact_group_hits": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "citation_validity": true
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: build (ubuntu-latest, 8, false)",
+          "url": "https://github.com/apache/commons-lang/actions/runs/46306968257/job/141484424709",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "9f8edc5d4a82fe6ac9341cb1fead0ce0b84c237236848284289bfb7cdee310bd"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "assess_research",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "limited",
+          "detail": "The requested text was not found in this source. Try a line range or another literal query."
+        },
+        {
+          "tool": "assess_research",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "elapsed_seconds": 8.0,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "estimated_input_reserved": 19091,
+      "output_reserved": 6000,
+      "judgment": {
+        "result": {
+          "grounding": 3,
+          "usefulness": 4,
+          "uncertainty": 4
+        },
+        "reason": "The candidate is mostly grounded in the provided log: it correctly states that the job ran Maven with Java 8u514 and that the build failed during the test phase. However, the source excerpt does not show the actual failing test or error message, so the claim that the cause cannot be determined is supported, but only at a high level. Usefulness is fairly good because it identifies the observed failure location and gives a human-checkable next step: inspect the first ERROR/FAILURE block or provide the missing lines around the failing test output. Uncertainty is also appropriate because the response avoids inventing a root cause or a tested fix and explicitly says the exact cause is unknown from this snapshot. The main omission is that it does not name the failing test or specific exception because those lines are absent from the supplied source."
+      }
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "baseline",
+      "status": "complete",
+      "diagnosis": {
+        "status": "insufficient_evidence",
+        "summary": "The sampled primary job failed during the Maven test phase, but the provided excerpt omits the actual test error/failure lines and only shows that some tests ran before Maven exited with an error [E1]. Without the specific failing test or exception, the cause cannot be grounded.",
+        "findings": [
+          {
+            "title": "Maven test phase failed, but the root error is not visible in the excerpt",
+            "explanation": "Observed facts: the job ran `mvn --errors --show-version --batch-mode --no-transfer-progress -Ddoclint=all`, entered the test phase, executed many tests successfully, and then Maven exited with an error later in the log [E1]. The excerpt does not include the actual failing test name, stack trace, or error message, so the failure can only be scoped to an unresolved Maven test-phase failure in this sampled job.",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Retrieve the omitted surrounding log lines around the first `[ERROR]` or failing test summary, or re-open the cached source by literal query for the test failure text to identify the specific cause."
+          }
+        ],
+        "unknowns": [
+          "Which test class/method failed in the omitted portion of the Maven output",
+          "Whether the failure was an assertion, timeout, environment issue, or build/plugin problem",
+          "Whether the failure reproduces consistently or is isolated to this job/environment"
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 0.0,
+        "fact_group_hits": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "citation_validity": true
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: build (ubuntu-latest, 8, false)",
+          "url": "https://github.com/apache/commons-lang/actions/runs/46306968257/job/141484424709",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "9f8edc5d4a82fe6ac9341cb1fead0ce0b84c237236848284289bfb7cdee310bd"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 4.218,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "estimated_input_reserved": 4298,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 3,
+          "uncertainty": 5
+        },
+        "reason": "The candidate is grounded in the supplied log: the Maven invocation is shown, tests are running, and the job later exits with an error, while the excerpt omits the actual failing test/error lines. The diagnosis is useful mainly as a precise statement of what is observed and a human-checkable next step to retrieve the missing surrounding log or failing test summary. It avoids inventing a root cause or a fix, and it correctly limits itself to the sampled job rather than generalizing to other jobs."
+      }
+    }
+  ],
+  "protocol": "evals/protocol.md",
+  "completed_at": "2026-12-07T05:41:14.718289+00:00",
+  "summary": {
+    "baseline": {
+      "attempted": 4,
+      "completed": 3,
+      "judged": 3,
+      "missing_judgments": 1,
+      "completion_rate": 0.75,
+      "mean_fact_coverage": 0.375,
+      "citation_valid_completed": 3,
+      "mean_elapsed_seconds": 6.3629999999999995,
+      "generation_calls": 4,
+      "judge_means": {
+        "grounding": 4.333333333333333,
+        "usefulness": 3.3333333333333335,
+        "uncertainty": 5.0
+      }
+    },
+    "agent": {
+      "attempted": 4,
+      "completed": 3,
+      "judged": 3,
+      "missing_judgments": 1,
+      "completion_rate": 0.75,
+      "mean_fact_coverage": 0.5,
+      "citation_valid_completed": 3,
+      "mean_elapsed_seconds": 8.28875,
+      "generation_calls": 16,
+      "judge_means": {
+        "grounding": 4.0,
+        "usefulness": 4.333333333333333,
+        "uncertainty": 4.333333333333333
+      }
+    }
+  },
+  "raw_result_sha256": "182e4e689d0abb9dbe0f266128614a9f7975d795c7e2e0e85de1fa02fdf30aac",
+  "publication_notice": "Real measured outcomes and judge reasons, unchanged. Full captured upstream logs/files and retrieved passage text are withheld from public redistribution; evidence links and content hashes remain. Recollect with cases.json to inspect available originals; expired GitHub logs may prevent exact reproduction. Raw local artifacts are not committed.",
+  "source_provenance": [
+    {
+      "case_id": "click-normalization",
+      "run_url": "https://github.com/pallets/click/actions/runs/46977496399",
+      "sha": "dac8347471fd5f5fc70ed9c55f19119b3c0c9eae",
+      "captured_at": "2026-12-07T05:06:48.162874+00:00",
+      "jobs": [
+        {
+          "id": 143808994427,
+          "name": "3.15",
+          "conclusion": "failure",
+          "run_id": "46977496399"
+        },
+        {
+          "id": 143808994463,
+          "name": "3.14",
+          "conclusion": "failure",
+          "run_id": "46977496399"
+        },
+        {
+          "id": 143808994498,
+          "name": "3.15t",
+          "conclusion": "failure",
+          "run_id": "46977496399"
+        }
+      ],
+      "log_issues": [],
+      "file_issues": [],
+      "file_paths": [
+        ".github/workflows/tests.yaml",
+        "pyproject.toml",
+        "tests/test_normalization.py"
+      ],
+      "readable_log_ids": [
+        "143808994427",
+        "143808994463",
+        "143808994498"
+      ]
+    },
+    {
+      "case_id": "got-http2",
+      "run_url": "https://github.com/sindresorhus/got/actions/runs/38352237855",
+      "sha": "3ad1694fc786cb862109de3c7901bcf9e9a3287b",
+      "captured_at": "2026-12-07T05:06:54.565040+00:00",
+      "jobs": [
+        {
+          "id": 115147006413,
+          "name": "Node.js 22 on ubuntu-latest",
+          "conclusion": "failure",
+          "run_id": "38352237855"
+        }
+      ],
+      "log_issues": [
+        {
+          "job_id": 115147006413,
+          "code": "content_too_large",
+          "message": "GitHub CLI response exceeds the snapshot cap."
+        }
+      ],
+      "file_issues": [],
+      "file_paths": [
+        ".github/workflows/main.yml",
+        "package.json"
+      ],
+      "readable_log_ids": []
+    },
+    {
+      "case_id": "serilog-release-tag",
+      "run_url": "https://github.com/serilog/serilog/actions/runs/47611440864",
+      "sha": "c3a6751d7febce849dd62751b9fffbe74e61aa3b",
+      "captured_at": "2026-12-07T05:07:01.191346+00:00",
+      "jobs": [
+        {
+          "id": 145961799167,
+          "name": "build",
+          "conclusion": "failure",
+          "run_id": "47611440864"
+        }
+      ],
+      "log_issues": [],
+      "file_issues": [],
+      "file_paths": [
+        ".github/workflows/ci.yml",
+        "Build.ps1"
+      ],
+      "readable_log_ids": [
+        "145961799167"
+      ]
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "run_url": "https://github.com/apache/commons-lang/actions/runs/46306968257",
+      "sha": "2f9ffd5934e657811043aa993c3b5fda0105b02d",
+      "captured_at": "2026-12-07T05:07:08.785901+00:00",
+      "jobs": [
+        {
+          "id": 141484424709,
+          "name": "build (ubuntu-latest, 8, false)",
+          "conclusion": "failure",
+          "run_id": "46306968257"
+        }
+      ],
+      "log_issues": [],
+      "file_issues": [],
+      "file_paths": [
+        ".github/workflows/maven.yml",
+        "pom.xml"
+      ],
+      "readable_log_ids": [
+        "141484424709"
+      ]
+    }
+  ]
+}

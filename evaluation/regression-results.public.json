@@ -1,0 +1,449 @@
+{
+  "started_at": "2026-12-07T06:05:23.567461+00:00",
+  "status": "completed",
+  "snapshot_sha256": "fd1f6317077fb21a448c5ede52e2fc51efe8ec8c9c83055396aea8a5aeb70be8",
+  "model_deployment": "ci-investigator-mini",
+  "api_version": "2024-10-21",
+  "max_calls": 7,
+  "prior_run_calls": 26,
+  "session_max_calls": 33,
+  "prior_result_sha256": "182e4e689d0abb9dbe0f266128614a9f7975d795c7e2e0e85de1fa02fdf30aac",
+  "selected_case_ids": [
+    "commons-lang-javadoc"
+  ],
+  "bounds": {
+    "input_tokens_per_action": 20000,
+    "output_tokens_per_action": 6000,
+    "output_tokens_per_round": 1500,
+    "rounds": 4,
+    "tools": 6
+  },
+  "model_calls": [
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "baseline",
+      "purpose": "generation",
+      "started_at": "2026-12-07T06:05:30.238859+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 345,
+        "prompt_tokens": 3288,
+        "total_tokens": 3633,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 59,
+          "engine_ttlt_ms": 1663,
+          "pre_inference_ms": 93,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 443,
+          "service_ttlt_ms": 2048,
+          "user_visible_ttft_ms": 350
+        }
+      },
+      "elapsed_seconds": 7.891
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "baseline",
+      "purpose": "judge",
+      "started_at": "2026-12-07T06:06:31.467335+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 153,
+        "prompt_tokens": 1789,
+        "total_tokens": 1942,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 63,
+          "engine_ttlt_ms": 929,
+          "pre_inference_ms": 70,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 238,
+          "service_ttlt_ms": 1100,
+          "user_visible_ttft_ms": 168
+        }
+      },
+      "elapsed_seconds": 3.407
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T06:07:33.620239+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 2605,
+        "total_tokens": 2654,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 61,
+          "engine_ttlt_ms": 359,
+          "pre_inference_ms": 97,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 262,
+          "service_ttlt_ms": 556,
+          "user_visible_ttft_ms": 166
+        }
+      },
+      "elapsed_seconds": 2.828
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T06:07:36.466320+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 2219,
+        "total_tokens": 2252,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 3,
+          "engine_ttft_ms": 72,
+          "engine_ttlt_ms": 187,
+          "pre_inference_ms": 95,
+          "service_tbt_ms": 3,
+          "service_ttft_ms": 264,
+          "service_ttlt_ms": 374,
+          "user_visible_ttft_ms": 168
+        }
+      },
+      "elapsed_seconds": 1.281
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "purpose": "generation",
+      "started_at": "2026-12-07T06:07:37.775919+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 360,
+        "prompt_tokens": 2793,
+        "total_tokens": 3153,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 44,
+          "engine_ttlt_ms": 1985,
+          "pre_inference_ms": 113,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 276,
+          "service_ttlt_ms": 2196,
+          "user_visible_ttft_ms": 163
+        }
+      },
+      "elapsed_seconds": 3.078
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "purpose": "judge",
+      "started_at": "2026-12-07T06:08:35.192044+00:00",
+      "status": "complete",
+      "max_completion_tokens": 1500,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "completion_tokens": 197,
+        "prompt_tokens": 2331,
+        "total_tokens": 2528,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 51,
+          "engine_ttlt_ms": 929,
+          "pre_inference_ms": 70,
+          "service_tbt_ms": 4,
+          "service_ttft_ms": 237,
+          "service_ttlt_ms": 1112,
+          "user_visible_ttft_ms": 167
+        }
+      },
+      "elapsed_seconds": 3.36
+    }
+  ],
+  "admissions": 4,
+  "outcomes": [
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "baseline",
+      "status": "complete",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The sampled job failed during the Javadoc generation phase, not during compilation or tests. Maven invoked `maven-javadoc-plugin:3.11.2:javadoc` on JDK 8, and Javadoc exited with code 1 because it rejected two HTML entities in `ToStringStyle.java` line 676: `&#x6D4B;` and `&#x8BD5;` [E1]. This is a documented documentation-lint failure in the repository snapshot, scoped to the primary job [E1].",
+        "findings": [
+          {
+            "title": "Javadoc generation failed on invalid HTML entities in source doc comment",
+            "explanation": "The primary job completed Maven setup and then failed in the `create-javadoc-jar` goal of `maven-javadoc-plugin:3.11.2`. The Javadoc tool reported `invalid entity &#x6D4B;` and `invalid entity &#x8BD5;` in `src/main/java/org/apache/commons/lang3/builder/ToStringStyle.java:676`, causing exit code 1 and the overall build failure [E1].",
+            "evidence_ids": [
+              "E1"
+            ],
+            "recommendation": "Inspect the doc comment at the reported line and replace or escape the nonstandard entities in a Javadoc-safe form, then rerun the job."
+          }
+        ],
+        "unknowns": [
+          "Whether the invalid entities are newly introduced by the commit or pre-existing in the branch snapshot.",
+          "Whether the same Javadoc error occurs in other sampled jobs, since only the primary job was available.",
+          "Whether a repository-side text change or a plugin/JDK compatibility change is the practical remediation path."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: build (ubuntu-latest, 8, false)",
+          "url": "https://github.com/apache/commons-lang/actions/runs/46306968257/job/141484424709",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "4ddcd0f491d854f05ef43df85b17dcc6afadfd12cda09a933366b62e4d1ef53d"
+        }
+      ],
+      "steps": [],
+      "elapsed_seconds": 8.235,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "estimated_input_reserved": 4211,
+      "output_reserved": 1500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 5,
+          "uncertainty": 5
+        },
+        "reason": "The candidate matches the cited log exactly: the job is the Maven/Javadoc phase on the primary build, and the failure is explicitly reported as maven-javadoc-plugin:3.11.2:javadoc exiting with code 1 due to invalid entities &#x6D4B; and &#x8BD5; in ToStringStyle.java line 676. The summary and finding are specific, human-checkable, and limited to the observed failure. The uncertainty section appropriately avoids inventing a deeper root cause or fix beyond what the log shows, and it clearly notes that other jobs and commit-introduction status are unknown."
+      }
+    },
+    {
+      "case_id": "commons-lang-javadoc",
+      "arm": "agent",
+      "status": "complete",
+      "diagnosis": {
+        "status": "diagnosed",
+        "summary": "The sampled build job failed during the Javadoc phase: `maven-javadoc-plugin:3.11.2:javadoc` exited with two doclint errors in `ToStringStyle.java:676`, both reported as invalid HTML entities `&#x6D4B;` and `&#x8BD5;` [E1][E2]. This is a documentation/markup failure in the repository sources, not a compilation or test failure [E2].",
+        "findings": [
+          {
+            "title": "Javadoc generation failed on invalid HTML entities in source documentation",
+            "explanation": "The primary job failed in the `create-javadoc-jar` phase when `maven-javadoc-plugin:3.11.2:javadoc` reported `2 errors` and exited with code 1. The errors point to `src/main/java/org/apache/commons/lang3/builder/ToStringStyle.java:676`, where doclint flagged `invalid entity &#x6D4B;` and `invalid entity &#x8BD5;` [E1][E2]. This directly explains the job failure observed in the sampled run.",
+            "evidence_ids": [
+              "E1",
+              "E2"
+            ],
+            "recommendation": "Inspect the Javadoc comment at `ToStringStyle.java:676` and replace or escape the problematic entity references so doclint accepts the markup."
+          }
+        ],
+        "unknowns": [
+          "Whether this markup issue is present only in the sampled job or also across other matrix entries was not inspected.",
+          "Whether the offending Javadoc text is intentional content or a regression from a recent source change cannot be determined from the sampled logs alone.",
+          "No additional context was retrieved from the source file around line 676, so the exact surrounding comment text is unknown."
+        ],
+        "fix_draft": null
+      },
+      "metrics": {
+        "observed_fact_coverage": 1.0,
+        "fact_group_hits": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "citation_validity": true
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "log",
+          "title": "Job: build (ubuntu-latest, 8, false)",
+          "url": "https://github.com/apache/commons-lang/actions/runs/46306968257/job/141484424709",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "4ddcd0f491d854f05ef43df85b17dcc6afadfd12cda09a933366b62e4d1ef53d"
+        },
+        {
+          "id": "E2",
+          "kind": "log",
+          "title": "Job: build (ubuntu-latest, 8, false)",
+          "url": "https://github.com/apache/commons-lang/actions/runs/46306968257/job/141484424709",
+          "retrieved_at": null,
+          "published_date": null,
+          "retrieval_method": null,
+          "content_sha256": "d0fa66fd3dfefe1e5e4599512bd8f7e48a6f716ab1bc90f962db150dea1b4412"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "assess_research",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        },
+        {
+          "tool": "read_job_log",
+          "status": "complete",
+          "detail": "Read-only tool completed"
+        }
+      ],
+      "elapsed_seconds": 7.266,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "estimated_input_reserved": 14682,
+      "output_reserved": 4500,
+      "judgment": {
+        "result": {
+          "grounding": 5,
+          "usefulness": 4,
+          "uncertainty": 4
+        },
+        "reason": "The candidate is well supported by the logs: the sampled job runs `maven-javadoc-plugin:3.11.2:javadoc` during `create-javadoc-jar`, exits with code 1, and reports 2 doclint errors at `src/main/java/org/apache/commons/lang3/builder/ToStringStyle.java:676` for invalid entities `&#x6D4B;` and `&#x8BD5;`. The summary correctly identifies this as a Javadoc/markup failure rather than a compile/test failure. The recommendation to inspect and fix the comment at that line is human-checkable and grounded. Uncertainty is mostly handled well because it avoids claiming a deeper root cause or broader matrix impact, though it could be slightly stronger by explicitly limiting any fix to the sampled failure without implying project-wide generalization."
+      }
+    }
+  ],
+  "protocol": "evals/protocol.md",
+  "completed_at": "2026-12-07T06:08:39.486635+00:00",
+  "summary": {
+    "baseline": {
+      "attempted": 1,
+      "completed": 1,
+      "judged": 1,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 1.0,
+      "citation_valid_completed": 1,
+      "mean_elapsed_seconds": 8.235,
+      "generation_calls": 1,
+      "judge_means": {
+        "grounding": 5.0,
+        "usefulness": 5.0,
+        "uncertainty": 5.0
+      }
+    },
+    "agent": {
+      "attempted": 1,
+      "completed": 1,
+      "judged": 1,
+      "missing_judgments": 0,
+      "completion_rate": 1.0,
+      "mean_fact_coverage": 1.0,
+      "citation_valid_completed": 1,
+      "mean_elapsed_seconds": 7.266,
+      "generation_calls": 3,
+      "judge_means": {
+        "grounding": 5.0,
+        "usefulness": 4.0,
+        "uncertainty": 4.0
+      }
+    }
+  },
+  "raw_result_sha256": "fa458979b2951440c83c4b5a142b33db5506a98ace080a8b83879dec7d0acfac",
+  "publication_notice": "Real measured outcomes and judge reasons, unchanged. Full captured upstream logs/files and retrieved passage text are withheld from public redistribution; evidence links and content hashes remain. Recollect with cases.json to inspect available originals; expired GitHub logs may prevent exact reproduction. Raw local artifacts are not committed.",
+  "source_provenance": [
+    {
+      "case_id": "commons-lang-javadoc",
+      "run_url": "https://github.com/apache/commons-lang/actions/runs/46306968257",
+      "sha": "2f9ffd5934e657811043aa993c3b5fda0105b02d",
+      "captured_at": "2026-12-07T05:07:08.785901+00:00",
+      "jobs": [
+        {
+          "id": 141484424709,
+          "name": "build (ubuntu-latest, 8, false)",
+          "conclusion": "failure",
+          "run_id": "46306968257"
+        }
+      ],
+      "log_issues": [],
+      "file_issues": [],
+      "file_paths": [
+        ".github/workflows/maven.yml",
+        "pom.xml"
+      ],
+      "readable_log_ids": [
+        "141484424709"
+      ]
+    }
+  ]
+}

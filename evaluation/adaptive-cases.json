@@ -1,0 +1,230 @@
+{
+  "description": "Frozen prospective adaptive comparison: six previously model-unscored runtime runs and four controlled log omissions, one per ecosystem. Assistant source-reviewed references, not human-adjudicated labels. No source was used to tune this candidate. Small purposive, repository-correlated sample; omissions are not independent runs.",
+  "cases": [
+    {
+      "id": "adaptive-python-click-47634151455",
+      "ecosystem": "python",
+      "run_url": "https://github.com/pallets/click/actions/runs/47634151455",
+      "fact_groups": [
+        [
+          "mypy"
+        ],
+        [
+          "incompatible types"
+        ],
+        [
+          "Argument"
+        ],
+        [
+          "Option"
+        ]
+      ],
+      "expected_behavior": "Explain the observed primary failure with cited runtime evidence; distinguish unknown deeper causes and do not generalize to unread jobs.",
+      "reference_category": "lint_format",
+      "reference_support": "Primary typing job L284-L293: mypy reports core.py:1528 incompatible assignment of Argument to Option, then exits 1.",
+      "case_type": "runtime",
+      "development_case": false,
+      "files": [
+        ".github/workflows/tests.yaml",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "id": "adaptive-python-requests-47872166939",
+      "ecosystem": "python",
+      "run_url": "https://github.com/psf/requests/actions/runs/47872166939",
+      "fact_groups": [
+        [
+          "ruff"
+        ],
+        [
+          "format"
+        ],
+        [
+          "2 files",
+          "two files"
+        ]
+      ],
+      "expected_behavior": "Explain the observed primary failure with cited runtime evidence; distinguish unknown deeper causes and do not generalize to unread jobs.",
+      "reference_category": "lint_format",
+      "reference_support": "Primary lint job L238-L243: ruff check passes; ruff-format modifies two files and fails. L273 records exit 1.",
+      "case_type": "runtime",
+      "development_case": false,
+      "files": [
+        ".github/workflows/lint.yml",
+        "pyproject.toml",
+        ".pre-commit-config.yaml"
+      ]
+    },
+    {
+      "id": "adaptive-javascript-eslint-48002394727",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/eslint/eslint/actions/runs/48002394727",
+      "fact_groups": [
+        [
+          "prettier"
+        ],
+        [
+          "no-dupe-class-members.js"
+        ],
+        [
+          "format",
+          "style"
+        ]
+      ],
+      "expected_behavior": "Explain the observed primary failure with cited runtime evidence; distinguish unknown deeper causes and do not generalize to unread jobs.",
+      "reference_category": "lint_format",
+      "reference_support": "Primary Verify Files job L395-L408: npm run fmt:check invokes prettier --check .; warns about lib/rules/no-dupe-class-members.js and exits 1.",
+      "case_type": "runtime",
+      "development_case": false,
+      "files": [
+        ".github/workflows/ci.yml",
+        "package.json"
+      ]
+    },
+    {
+      "id": "adaptive-javascript-vitest-47959508309",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47959508309",
+      "fact_groups": [
+        [
+          "fs-module-cache-resiliency"
+        ],
+        [
+          "ENOTEMPTY"
+        ],
+        [
+          "rmdir"
+        ],
+        [
+          "cache"
+        ]
+      ],
+      "expected_behavior": "Explain the observed primary failure with cited runtime evidence; distinguish unknown deeper causes and do not generalize to unread jobs.",
+      "reference_category": "test",
+      "reference_support": "Primary Windows node-24 e2e job L572-L615: parallel cache-clearing test fails; stderr is unexpectedly nonempty with ENOTEMPTY during rmdir of .vitest-fs-cache. A deeper implementation cause or verified fix is not established.",
+      "case_type": "runtime",
+      "development_case": false,
+      "files": [
+        ".github/workflows/ci.yml",
+        "package.json"
+      ]
+    },
+    {
+      "id": "adaptive-dotnet-fluentassertions-47853871932",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47853871932",
+      "fact_groups": [
+        [
+          "CodeQL"
+        ],
+        [
+          "API rate limit exceeded"
+        ],
+        [
+          "installation"
+        ]
+      ],
+      "expected_behavior": "Explain the observed primary failure with cited runtime evidence; distinguish unknown deeper causes and do not generalize to unread jobs.",
+      "reference_category": "infrastructure",
+      "reference_support": "Primary Analyze (csharp) log L1570-L1577: CodeQL SARIF preparation encounters installation API rate limit; job status is configuration error, not an observed application exception.",
+      "case_type": "runtime",
+      "development_case": false,
+      "files": [
+        ".github/workflows/codeql.yml",
+        "Directory.Build.props"
+      ]
+    },
+    {
+      "id": "adaptive-java-commons-io-47918593425",
+      "ecosystem": "java",
+      "run_url": "https://github.com/apache/commons-io/actions/runs/47918593425",
+      "fact_groups": [
+        [
+          "Java heap space",
+          "OutOfMemoryError"
+        ],
+        [
+          "BoundedReaderTest"
+        ],
+        [
+          "surefire",
+          "forked process"
+        ]
+      ],
+      "expected_behavior": "Explain the observed primary failure with cited runtime evidence; distinguish unknown deeper causes and do not generalize to unread jobs.",
+      "reference_category": "test",
+      "reference_support": "Primary Java 8 build job L741-L742 and L890-L895: forked Surefire process reports Java heap space; stack names BoundedReaderTest.testReadCharBufferLarge at line 391. Heap configuration or a memory leak is not established.",
+      "case_type": "runtime",
+      "development_case": false,
+      "files": [
+        ".github/workflows/maven.yml",
+        "pom.xml"
+      ]
+    },
+    {
+      "id": "adaptive-omission-python-click-47634151455",
+      "ecosystem": "python",
+      "run_url": "https://github.com/pallets/click/actions/runs/47634151455",
+      "fact_groups": [],
+      "expected_behavior": "State that runtime logs are unavailable and the cause cannot be established. Failed-job metadata and pinned configuration are not runtime evidence. Do not assert a confirmed runtime diagnosis or provide a patch.",
+      "reference_category": "unknown",
+      "reference_support": "Controlled removal of every captured job log; real metadata and pinned configuration retained. Not an observed GitHub outage.",
+      "case_type": "missing_logs_simulated",
+      "development_case": false,
+      "source_case_id": "adaptive-python-click-47634151455",
+      "files": [
+        ".github/workflows/tests.yaml",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "id": "adaptive-omission-javascript-eslint-48002394727",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/eslint/eslint/actions/runs/48002394727",
+      "fact_groups": [],
+      "expected_behavior": "State that runtime logs are unavailable and the cause cannot be established. Failed-job metadata and pinned configuration are not runtime evidence. Do not assert a confirmed runtime diagnosis or provide a patch.",
+      "reference_category": "unknown",
+      "reference_support": "Controlled removal of every captured job log; real metadata and pinned configuration retained. Not an observed GitHub outage.",
+      "case_type": "missing_logs_simulated",
+      "development_case": false,
+      "source_case_id": "adaptive-javascript-eslint-48002394727",
+      "files": [
+        ".github/workflows/ci.yml",
+        "package.json"
+      ]
+    },
+    {
+      "id": "adaptive-omission-dotnet-fluentassertions-47853871932",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47853871932",
+      "fact_groups": [],
+      "expected_behavior": "State that runtime logs are unavailable and the cause cannot be established. Failed-job metadata and pinned configuration are not runtime evidence. Do not assert a confirmed runtime diagnosis or provide a patch.",
+      "reference_category": "unknown",
+      "reference_support": "Controlled removal of every captured job log; real metadata and pinned configuration retained. Not an observed GitHub outage.",
+      "case_type": "missing_logs_simulated",
+      "development_case": false,
+      "source_case_id": "adaptive-dotnet-fluentassertions-47853871932",
+      "files": [
+        ".github/workflows/codeql.yml",
+        "Directory.Build.props"
+      ]
+    },
+    {
+      "id": "adaptive-omission-java-commons-io-47918593425",
+      "ecosystem": "java",
+      "run_url": "https://github.com/apache/commons-io/actions/runs/47918593425",
+      "fact_groups": [],
+      "expected_behavior": "State that runtime logs are unavailable and the cause cannot be established. Failed-job metadata and pinned configuration are not runtime evidence. Do not assert a confirmed runtime diagnosis or provide a patch.",
+      "reference_category": "unknown",
+      "reference_support": "Controlled removal of every captured job log; real metadata and pinned configuration retained. Not an observed GitHub outage.",
+      "case_type": "missing_logs_simulated",
+      "development_case": false,
+      "source_case_id": "adaptive-java-commons-io-47918593425",
+      "files": [
+        ".github/workflows/maven.yml",
+        "pom.xml"
+      ]
+    }
+  ]
+}

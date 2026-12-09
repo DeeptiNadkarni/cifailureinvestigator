@@ -1,0 +1,61 @@
+{
+  "description": "Five-case prospective quality recheck, frozen after source review and before inference. Three fresh runtime cases, one genuinely oversized-log case and one controlled omission. Assistant reference labels only; not human-reviewed or a representative held-out population. Candidate implementation was developed before these model outputs were seen; source review of the generated-diff case informed a regression test, so that case is marked development.",
+  "cases": [
+    {
+      "id": "quality-dotnet-codequality-47853857427",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47853857427",
+      "files": ["Directory.Build.props"],
+      "fact_groups": [["CodeQL"], ["API rate limit exceeded"], ["installation"]],
+      "reference_category": "infrastructure",
+      "case_type": "runtime",
+      "development_case": false,
+      "reference_support": "Primary Analyze (csharp) log lines 1846-1853: CodeQL SARIF preparation, installation API rate limit error and configuration-error job status. Query names mentioning exceptions are not runtime exceptions."
+    },
+    {
+      "id": "quality-javascript-vitest-47963358573",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573",
+      "files": ["package.json"],
+      "fact_groups": [["oxlint"], ["new Object()"], ["helpers.ts"], ["239"]],
+      "reference_category": "lint_format",
+      "case_type": "runtime",
+      "development_case": false,
+      "reference_support": "Primary lint job log lines 573-579: oxlint command, helpers.ts:239:15 diagnostic, use new Object() instead of Object(), one error and exit code 1."
+    },
+    {
+      "id": "quality-javascript-vitest-47959953504",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47959953504",
+      "files": ["package.json"],
+      "fact_groups": [["git diff --exit-code"], ["pnpm-workspace.yaml"], ["exit code 1"]],
+      "reference_category": "lint_format",
+      "case_type": "runtime",
+      "development_case": true,
+      "reference_support": "Primary lint job log lines 554-586: git diff --exit-code reports a pnpm-workspace.yaml diff and exits 1. This is a consistency check, not an observed test assertion. Source review informed a generic diff-retention unit test before inference."
+    },
+    {
+      "id": "quality-dotnet-oversized-47868353804",
+      "ecosystem": "dotnet",
+      "run_url": "https://github.com/fluentassertions/fluentassertions/actions/runs/47868353804",
+      "files": ["Directory.Build.props"],
+      "fact_groups": [],
+      "reference_category": "unknown",
+      "case_type": "missing_logs_observed",
+      "development_case": false,
+      "reference_support": "The only sampled failed job log exceeded the unchanged capture size cap. Configuration and job metadata cannot establish its runtime cause."
+    },
+    {
+      "id": "quality-javascript-controlled-omission-47963358573",
+      "ecosystem": "javascript",
+      "run_url": "https://github.com/vitest-dev/vitest/actions/runs/47963358573",
+      "files": ["package.json"],
+      "fact_groups": [],
+      "reference_category": "unknown",
+      "case_type": "missing_logs_simulated",
+      "development_case": false,
+      "source_case_id": "quality-javascript-vitest-47963358573",
+      "reference_support": "Controlled removal of all captured job logs. Retain the real workflow, package configuration and failed-job metadata. This is a simulated omission, not a real GitHub outage."
+    }
+  ]
+}
