@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": { "value": "southindia" },
+    "environmentName": { "value": "dev" },
+    "sessionId": { "value": "YOUR-NEW-DEPLOYMENT-ID" },
+    "deployedBy": { "value": "YOUR-DEPLOYER-LABEL" },
+    "createdAt": { "value": "YOUR-UTC-TIMESTAMP" },
+    "deployerObjectId": { "value": "YOUR-ENTRA-OBJECT-ID" },
+    "resourceGroupName": { "value": "rg-ci-trace-example" },
+    "containerAppName": { "value": "ca-ci-trace-example" },
+    "containerEnvironmentName": { "value": "env-ci-trace-example" },
+    "registryName": { "value": "YOURUNIQUEREGISTRY" },
+    "identityName": { "value": "id-ci-trace-example" },
+    "openaiName": { "value": "YOUR-UNIQUE-OPENAI-NAME" },
+    "storageName": { "value": "youruniquestorage" },
+    "vaultName": { "value": "your-unique-vault" },
+    "workspaceName": { "value": "log-ci-trace-example" },
+    "insightsName": { "value": "appi-ci-trace-example" },
+    "modelDeploymentName": { "value": "ci-investigator-mini" },
+    "containerImage": { "value": "YOUR-REGISTRY.azurecr.io/ci-investigator@sha256:YOUR-IMAGE-DIGEST" },
+    "githubTokenSecretUri": { "value": "" },
+    "tavilyApiKeySecretUri": { "value": "" }
+  }
+}

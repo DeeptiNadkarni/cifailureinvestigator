@@ -4,23 +4,29 @@ A read-only, evidence-grounded dashboard for investigating failures in public Gi
 
 **Live website:** [Open Trace](https://ca-ci-trace-dev-f35e.lemonflower-337fd59c.southindia.azurecontainerapps.io). Shared AI allowance applies; the first request can be slow.
 
-**Documentation-only release:** this public repository contains the agreed
-documentation and minimized evaluation artifacts. Application source, deployment
-configuration, helper scripts and raw captures described below belong to the
-full development workspace and are not included in this release. Links to those
-unpublished workspace files are not available in the public repository.
+**Source and documentation release:** this repository includes the Python
+backend, React frontend, tests, helper scripts, generic infrastructure templates,
+documentation and minimized evaluation artifacts.
+
+Local Azure profiles, credentials, populated deployment parameters, raw captures,
+annotation workbooks, dependency folders and Word originals are excluded.
+Start with [`.env.sample`](.env.sample) and the
+[generic deployment parameters](infra/main.parameters.example.json); configure
+your own resources and identity. No credentials for the live app are distributed.
+Public upstream run/source links and required Azure role-definition IDs remain
+for reproducibility and correct authorization; they are not credentials.
 
 ## Project documentation
 
 - [Capstone documentation (PDF)](Trace-Capstone-Documentation.pdf) / [Markdown](CAPSTONE_DOCUMENTATION.md).
 - [System design (PDF)](Trace-System-Design.pdf) / [Markdown](SYSTEM_DESIGN.md).
 - [Evaluation results and methodology](evaluation/README.md), [pre-inference protocol](evaluation/protocol.md), [original case definitions](evaluation/cases.json) and [original measured outcomes](evaluation/results.public.json).
-- [Expanded 24-run manifest](evaluation/expanded-cases.json) and [measured expanded outcomes](evaluation/expanded-results.public.json). Human-review tooling is available in the full local workspace as `scripts/capstone_review.py`, not in this documentation release. Both approaches completed/judged all 24 runtime cases; participant review is complete. Human category agreement: 87.5% each; agent finding support: 91.43%, usefulness: 4/5, safe abstention: 20% (below 90% target). See the evaluation report for denominators and review limitations; the baseline remains preferred for this dataset.
+- [Expanded 24-run manifest](evaluation/expanded-cases.json), [measured expanded outcomes](evaluation/expanded-results.public.json) and [human-review tooling](scripts/capstone_review.py). Both approaches completed/judged all 24 runtime cases; participant review is complete. Human category agreement: 87.5% each; agent finding support: 91.43%, usefulness: 4/5, safe abstention: 20% (below 90% target). See the evaluation report for denominators and review limitations; the baseline remains preferred for this dataset.
 - [Latest adaptive comparison](evaluation/README.md#latest-prospective-adaptive-evidence-first-comparison): six runtime cases reached 94.44% fact coverage and LLM grounding/usefulness/uncertainty 4.67/4.67/4.17. Nine of ten total cases used one generation. All four controlled omissions returned valid abstentions; new human scores remain unmeasured. Baseline cost/p95 remain better; no deployment or general improvement claim.
 
 Retrieval is evidence-first agentic RAG; embeddings/vector retrieval are not implemented or claimed. The participant selected this current retrieval design for evaluation rather than restoring the original lexical guidance corpus. Historical evaluation execution notes are reported in [evaluation](evaluation/README.md).
 
-**PDF label preservation:** the current PDFs were exported through Microsoft Word from the participant-supplied Public-labeled Word documents. Their enabled label ID matches the Word documents in both PDF properties and XMP; the earlier Confidential label IDs are absent. No source labels were edited or stripped. The [public repository](https://github.com/DeeptiNadkarni/cifailureinvestigator) is limited to the documentation and minimized evaluation release described above.
+**PDF label preservation:** the current PDFs were exported through Microsoft Word from the participant-supplied Public-labeled Word documents. Their enabled label ID matches the Word documents in both PDF properties and XMP; the earlier Confidential label IDs are absent. No source labels were edited or stripped. The [public repository](https://github.com/DeeptiNadkarni/cifailureinvestigator) contains the sanitized source and documentation release described above.
 
 ## Repository structure
 
@@ -66,8 +72,8 @@ Unit tests mock external services; recorded live and evaluation evidence is repo
 
 ## Local development (PowerShell)
 
-These instructions require the full development workspace, not a checkout of
-the documentation-only public repository.
+Run these commands from a checkout of this repository. Supply your own local
+configuration; credentials and deployment-specific values are not included.
 
 Run from the repository root. Install commands below require your approval before execution.
 
@@ -208,7 +214,7 @@ The GitHub token is a Key Vault reference, not a deployment parameter value. The
 
 ### Redeploy
 
-Use your isolated Azure CLI profile, not a default/shared work profile. In the full workspace, create an ignored `infra\main.parameters.json` from the generic `infra/main.parameters.example.json` if you do not already have one, then replace all placeholders and review pricing/quota before any deployment. Neither file is included in this documentation release. Never overwrite an existing deployment's parameters blindly.
+Use your isolated Azure CLI profile, not a default/shared work profile. Create an ignored `infra\main.parameters.json` from [the generic example](infra/main.parameters.example.json) if you do not already have one, then replace all placeholders and review pricing/quota before any deployment. Resource names are required parameters, not defaults pointing at the live app. Never overwrite an existing deployment's parameters blindly.
 
 ```powershell
 $env:AZURE_CONFIG_DIR = 'C:\your\isolated-azure-profile'
@@ -268,7 +274,7 @@ $env:PYTHONPATH = 'src'
 .\.venv\Scripts\python.exe scripts\render_capstone_docs.py --input CAPSTONE_DOCUMENTATION.md --output Trace-Capstone-Documentation.pdf --expected-pages 5
 ```
 
-Page rendering rejects overflow beyond the exact declared count. The development-only PDF dependencies are not included in the production image. The local packaging script `scripts/New-SubmissionRepository.ps1` copies an explicit allowlist to a new directory and does not initialize Git, upload credentials, or publish automatically; that helper is not part of this documentation release.
+Page rendering rejects overflow beyond the exact declared count. The development-only PDF dependencies are not included in the production image. The [packaging script](scripts/New-SubmissionRepository.ps1) copies an explicit allowlist to a new directory and does not initialize Git or publish automatically. Infrastructure inputs are limited to the generic templates; populated parameters and local authentication state are excluded. Review the staged files before sharing.
 
 The Markdown renderer above does not inherit Word sensitivity labels. The
 current release PDFs were instead exported from the participant-provided
@@ -319,4 +325,4 @@ Invoke-RestMethod http://localhost:8000/readyz
 
 No persisted reports, visitor accounts, branch modification, reproduction execution, artifacts/Surefire-report downloads, vector store, or incremental event streaming. Oversized files/logs are still rejected rather than downloaded indefinitely. Failure-focused selection is heuristic, so unfamiliar errors or context can still be omitted; follow-up reads recover sections only within sources that passed the download caps, and within the original model/tool budgets. Missing logs and ambiguous failures can still result in insufficient evidence. Root manifests and sampled logs drive ecosystem detection: deeply nested monorepos, custom runners, and unfamiliar log formats can be labeled unsupported. File discovery is not a recursive repository crawl; the agent can inspect a path from logs or root hints. Maven, not Gradle, is supported. Attempt-specific URLs are rejected rather than silently mixing attempts. Unknown GitHub log-host patterns fail closed and may need a narrowly verified allowlist update.
 
-The full development workspace includes the frontend lockfile. Use `npm ci` for reproducible subsequent frontend installs there. An end-to-end investigation requires real public run data, retained logs, working Azure identity, and a configured model.
+The frontend lockfile is included. Use `npm ci` for reproducible subsequent frontend installs. An end-to-end investigation requires real public run data, retained logs, working Azure identity, and a configured model.

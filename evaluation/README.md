@@ -528,7 +528,8 @@ is separate from the frozen evaluation snapshots. Availability and the shared
 AI allowance can change; evaluation candidates were not automatically deployed.
 
 The [public repository](https://github.com/DeeptiNadkarni/cifailureinvestigator)
-contains documentation and minimized evaluation artifacts, not application
-source or raw captures. The [system design](../Trace-System-Design.pdf) and
+contains sanitized application source, generic infrastructure templates,
+documentation and minimized evaluation artifacts, not credentials or raw
+captures. The [system design](../Trace-System-Design.pdf) and
 [capstone documentation](../Trace-Capstone-Documentation.pdf) are two/five-page
 PDFs exported through Word with their source label preserved.

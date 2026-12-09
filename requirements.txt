@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+gunicorn>=23,<24
+uvicorn-worker>=0.3,<1
+httpx>=0.28,<1
+azure-identity>=1.20,<2
+azure-data-tables>=12.7,<13
+openai>=1.68,<3
+pydantic-settings>=2.8,<3
+tiktoken>=0.9,<1
